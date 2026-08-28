@@ -1,4 +1,4 @@
-import type { PageDataLoad } from "@deijose/nix-js-kit";
+import type { PageDataLoad } from "@elurjs/kit";
 import { load as layoutLoad } from "../../layout.data";
 
 export const load: PageDataLoad = async (ctx) => {

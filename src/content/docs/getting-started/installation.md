@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: Set up a new Nix.js Kit project
+description: Set up a new Elur Kit project
 section: Getting Started
 order: 2
 ---
@@ -19,7 +19,7 @@ order: 2
 ```bash
 mkdir my-app && cd my-app
 bun init -y
-bun add @deijose/nix-js @deijose/nix-js-kit
+bun add @elurjs/core @elurjs/kit
 ```
 
 ### With npm
@@ -27,7 +27,7 @@ bun add @deijose/nix-js @deijose/nix-js-kit
 ```bash
 mkdir my-app && cd my-app
 npm init -y
-npm install @deijose/nix-js @deijose/nix-js-kit
+npm install @elurjs/core @elurjs/kit
 ```
 
 ## Optional peer dependencies
@@ -70,12 +70,12 @@ Create a `tsconfig.json`:
     "isolatedModules": true,
     "allowImportingTsExtensions": true,
     "paths": {
-      "@deijose/nix-js-kit": ["./node_modules/@deijose/nix-js-kit/dist/lib/index.d.ts"],
-      "@deijose/nix-js-kit/content": ["./node_modules/@deijose/nix-js-kit/dist/lib/content/index.d.ts"],
-      "@deijose/nix-js-kit/image": ["./node_modules/@deijose/nix-js-kit/dist/lib/image/index.d.ts"],
-      "@deijose/nix-js-kit/island": ["./node_modules/@deijose/nix-js-kit/dist/lib/island/index.d.ts"],
-      "@deijose/nix-js-kit/router": ["./node_modules/@deijose/nix-js-kit/dist/lib/router/client.d.ts"],
-      "@deijose/nix-js-kit/vite": ["./node_modules/@deijose/nix-js-kit/dist/lib/vite/index.d.ts"]
+      "@elurjs/kit": ["./node_modules/@elurjs/kit/dist/lib/index.d.ts"],
+      "@elurjs/kit/content": ["./node_modules/@elurjs/kit/dist/lib/content/index.d.ts"],
+      "@elurjs/kit/image": ["./node_modules/@elurjs/kit/dist/lib/image/index.d.ts"],
+      "@elurjs/kit/island": ["./node_modules/@elurjs/kit/dist/lib/island/index.d.ts"],
+      "@elurjs/kit/router": ["./node_modules/@elurjs/kit/dist/lib/router/client.d.ts"],
+      "@elurjs/kit/vite": ["./node_modules/@elurjs/kit/dist/lib/vite/index.d.ts"]
     }
   },
   "include": ["src", "vite.config.ts"]
@@ -92,16 +92,16 @@ Create `vite.config.ts`:
 
 ```ts
 import { defineConfig } from "vite";
-import { nixJsKit } from "@deijose/nix-js-kit/vite";
+import { elurKit } from "@elurjs/kit/vite";
 
 export default defineConfig({
   plugins: [
-    nixJsKit({
+    elurKit({
       appDir: "src/app",
       islandsDir: "src/islands",
       contentDir: "src/content",
-      generatedEntry: ".nix-js/entry-client.ts",
-      clientEntry: "/_nix-js/entry-client.js",
+      generatedEntry: ".elur/entry-client.ts",
+      clientEntry: "/_elur/entry-client.js",
       lang: "en",
     }),
   ],
@@ -114,17 +114,17 @@ Create a minimal page:
 
 ```ts
 // src/app/page.ts
-import { html } from "@deijose/nix-js";
+import { html } from "@elurjs/core";
 
 export default function HomePage() {
-  return html`<h1>Hello, Nix.js Kit!</h1>`;
+  return html`<h1>Hello, Elur Kit!</h1>`;
 }
 ```
 
 Build:
 
 ```bash
-nix-js-kit build
+elur-kit build
 ```
 
 If everything is set up correctly, you'll see `dist/index.html` in your output directory.

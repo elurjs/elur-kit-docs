@@ -1,9 +1,9 @@
-import { generateSitemap, generateRobots } from "@deijose/nix-js-kit/seo";
+import { generateSitemap, generateRobots } from "@elurjs/kit/seo";
 import { resolve } from "node:path";
-import { getCollection } from "@deijose/nix-js-kit/content";
+import { getCollection } from "@elurjs/kit/content";
 
 async function main() {
-  const siteUrl = "https://kit.nix-js.dev";
+  const siteUrl = "https://kit.elur.dev";
   const outDir = resolve(process.cwd(), "dist");
 
   const entries = await getCollection("docs");
@@ -32,7 +32,7 @@ async function main() {
   const robotsPath = await generateRobots({
     siteUrl,
     outDir,
-    disallow: ["/_nix-js/", "/search-index.json"],
+    disallow: ["/_elur/", "/search-index.json"],
   });
   console.log("✓ Generated robots.txt");
 }

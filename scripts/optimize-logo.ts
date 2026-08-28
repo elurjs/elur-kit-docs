@@ -4,15 +4,15 @@ import { resolve, join } from "node:path";
 
 async function main() {
   const publicDir = resolve(process.cwd(), "public");
-  const input = join(publicDir, "nix-js-logo.png");
+  const input = join(publicDir, "elur-logo.png");
   const meta = await sharp(input).metadata();
   console.log(`Source: ${meta.width}x${meta.height} ${Math.round(meta.size! / 1024)} KiB`);
 
   // 112px wide is ~2x the 56px retina topbar size; keeps the file tiny.
   const base = sharp(input).resize(112, 75, { fit: "inside" });
 
-  const webp = join(publicDir, "nix-js-logo-112.webp");
-  const png = join(publicDir, "nix-js-logo-112.png");
+  const webp = join(publicDir, "elur-logo-112.webp");
+  const png = join(publicDir, "elur-logo-112.png");
   await base.webp({ quality: 85 }).toFile(webp);
   await base.png({ compressionLevel: 9 }).toFile(png);
 

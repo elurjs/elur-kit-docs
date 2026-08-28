@@ -48,7 +48,7 @@ export function verifySession(token: string | undefined): Session | null {
   }
 }
 
-export const SESSION_COOKIE = "nix_session";
+export const SESSION_COOKIE = "elur_session";
 ```
 
 ```ts
@@ -62,8 +62,8 @@ The form posts to an **API route** — API handlers return full `Response` objec
 
 ```ts
 // src/app/login/page.ts
-import { html } from "@deijose/nix-js";
-import type { PageProps } from "@deijose/nix-js-kit";
+import { html } from "@elurjs/core";
+import type { PageProps } from "@elurjs/kit";
 
 export default function LoginPage({ searchParams }: PageProps) {
   const error = searchParams.get("error");
@@ -118,7 +118,7 @@ The plain HTML form posts here, the browser follows the 302, and the HttpOnly co
 
 ```ts
 // src/middleware.ts
-import type { Middleware } from "@deijose/nix-js-kit";
+import type { Middleware } from "@elurjs/kit";
 import { verifySession, SESSION_COOKIE } from "./src/app/lib/session";
 
 export default (async (request, ctx) => {
@@ -152,7 +152,7 @@ With `config.matcher`, the same guard can run only for matching paths — see [M
 
 ```ts
 // src/app/dashboard/page.data.ts
-import type { PageDataLoad } from "@deijose/nix-js-kit";
+import type { PageDataLoad } from "@elurjs/kit";
 
 export const load: PageDataLoad = async ({ request }) => {
   const userId = request?.headers.get("x-session-user");
@@ -163,8 +163,8 @@ export const load: PageDataLoad = async ({ request }) => {
 
 ```ts
 // src/app/dashboard/page.ts
-import { html } from "@deijose/nix-js";
-import type { PageProps } from "@deijose/nix-js-kit";
+import { html } from "@elurjs/core";
+import type { PageProps } from "@elurjs/kit";
 import { load } from "./page.data";
 
 export default function DashboardPage({ data }: PageProps<typeof load>) {

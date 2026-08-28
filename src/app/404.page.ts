@@ -1,13 +1,13 @@
-import { html } from "@deijose/nix-js";
-import type { PageMetadata } from "@deijose/nix-js-kit";
+import { html } from "@elurjs/core";
+import type { PageMetadata } from "@elurjs/kit";
 
 export const generateMetadata = (): PageMetadata => ({
-  title: "404 — Nix.js Kit Docs",
-  robots: "noindex, follow",
+    title: "404 — Elur Kit Docs",
+    robots: "noindex, follow",
 });
 
 export default function NotFoundPage() {
-  return html`
+    return html`
         <div style="text-align:center;padding:120px 20px">
             <h1 style="font-size:4rem;color:var(--text-3);margin-bottom:16px">
                 404

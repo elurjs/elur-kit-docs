@@ -1,4 +1,4 @@
-import { getCollection, getEntry, type ContentEntry } from "@deijose/nix-js-kit/content";
+import { getCollection, getEntry, type ContentEntry } from "@elurjs/kit/content";
 
 /** Frontmatter data of a docs entry. */
 export interface DocData {

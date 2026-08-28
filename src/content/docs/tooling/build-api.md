@@ -7,21 +7,21 @@ order: 3
 
 # Build API
 
-The SSG pipeline behind `nix-js-kit build` is exposed as plain functions. Use them to embed the build in your own tooling, build scripts, or CI pipelines.
+The SSG pipeline behind `elur-kit build` is exposed as plain functions. Use them to embed the build in your own tooling, build scripts, or CI pipelines.
 
 ## `build()` — generate the static site
 
 ```ts
-import { build } from "@deijose/nix-js-kit";
+import { build } from "@elurjs/kit";
 
 const result = await build({
   appDir: "src/app",
   outDir: "dist",
   root: process.cwd(),
-  clientEntry: "/_nix-js/entry-client.js",
+  clientEntry: "/_elur/entry-client.js",
   lang: "en",
   islandsDir: "src/islands",
-  generatedEntry: ".nix-js/entry-client.ts",
+  generatedEntry: ".elur/entry-client.ts",
   publicDir: "public",
 });
 ```
@@ -33,12 +33,12 @@ const result = await build({
 | `appDir` | `string` | — (required) | Absolute path to `src/app` |
 | `outDir` | `string` | — (required) | Absolute output directory |
 | `root` | `string` | — | Project root; action paths in HTML are relative to it |
-| `clientEntry` | `string` | `/_nix-js/entry-client.js` | URL of the client bundle |
+| `clientEntry` | `string` | `/_elur/entry-client.js` | URL of the client bundle |
 | `lang` | `string` | `es` | HTML `lang` attribute |
 | `islandsDir` | `string` | — | Scan islands and auto-generate the client entry (requires `generatedEntry`) |
 | `generatedEntry` | `string` | — | Where the generated `entry-client.ts` is written |
-| `hydrateImport` | `string` | `@deijose/nix-js-kit/island` | Import spec for `hydrateIslands` |
-| `routerImport` | `string` | `@deijose/nix-js-kit/router` | Import spec for `startClientRouter` |
+| `hydrateImport` | `string` | `@elurjs/kit/island` | Import spec for `hydrateIslands` |
+| `routerImport` | `string` | `@elurjs/kit/router` | Import spec for `startClientRouter` |
 | `publicDir` | `string` | — | Copies public assets; required for image processing |
 | `imageFormats` | `ImageFormat[]` | `["webp", "avif"]` | Build-time image variants |
 | `renderEndpoint` | `boolean` | `true` | `false` emits the static marker so the router skips the render endpoint |
@@ -56,7 +56,7 @@ const result = await build({
 Scans `appDir` and returns the full route table without building:
 
 ```ts
-import { scanRoutes } from "@deijose/nix-js-kit";
+import { scanRoutes } from "@elurjs/kit";
 
 const routes = await scanRoutes("src/app");
 
@@ -72,7 +72,7 @@ Dynamic routes (paths containing `:`) require a `generateStaticParams` export; r
 Wraps rendered body HTML into a complete document with `<head>`, metadata, scripts, and the data/actions payloads:
 
 ```ts
-import { documentShell } from "@deijose/nix-js-kit";
+import { documentShell } from "@elurjs/kit";
 
 const html = documentShell({
   body: `<div id="app"><h1>Hello</h1></div>`,
@@ -84,7 +84,7 @@ const html = documentShell({
   headScripts: [
     `console.log("boot")`,
   ],
-  clientEntry: "/_nix-js/entry-client.js",
+  clientEntry: "/_elur/entry-client.js",
 });
 ```
 
@@ -93,13 +93,13 @@ const html = documentShell({
 | Option | Description |
 | --- | --- |
 | `body` | Inner HTML of `#app` (required) |
-| `title` | `<title>` text (default `Nix.js Kit App`) |
+| `title` | `<title>` text (default `Elur Kit App`) |
 | `lang` | `<html lang>` (default `es`) |
 | `htmlAttributes` | Extra attributes for `<html>` |
 | `headScripts` | Synchronous inline scripts (no-flash bootstraps, JSON-LD — complete `<script>` tags are passed through) |
 | `headLinks` | Raw HTML strings injected into `<head>` (favicons, manifest, theme-color, styles) |
-| `data` | Serialized loader data (`<script id="nix-js-data">`) |
-| `actions` | Per-page action names (`<script id="nix-js-actions">`) |
+| `data` | Serialized loader data (`<script id="elur-data">`) |
+| `actions` | Per-page action names (`<script id="elur-actions">`) |
 | `metadata` | `PageMetadata` → title/meta/OG/Twitter tags via `buildHeadTags` |
 | `renderEndpoint` | `false` adds the static marker meta |
 
@@ -109,13 +109,13 @@ const html = documentShell({
 
 ```ts
 // scripts/build-site.ts
-import { build } from "@deijose/nix-js-kit";
+import { build } from "@elurjs/kit";
 
 await build({
   appDir: "src/app",
   outDir: "dist",
   islandsDir: "src/islands",
-  generatedEntry: ".nix-js/entry-client.ts",
+  generatedEntry: ".elur/entry-client.ts",
   publicDir: "public",
 });
 ```
@@ -136,5 +136,5 @@ vite build --config vite.client.config.ts
 
 ## Availability
 
-- `build`, `scanRoutes`, `documentShell`, `buildHeadTags`, `scanIslands`, `generateClientEntry`, `matchRoute`, `matchApiRoute` — `@deijose/nix-js-kit`
+- `build`, `scanRoutes`, `documentShell`, `buildHeadTags`, `scanIslands`, `generateClientEntry`, `matchRoute`, `matchApiRoute` — `@elurjs/kit`
 - Types: `BuildConfig`, `BuildResult`, `ShellOptions`, `PageRoute`, `ScannedRoutes`, `ApiRoute`, `IslandModule`, `GenerateEntryOptions`

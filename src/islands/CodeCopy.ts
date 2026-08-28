@@ -1,4 +1,4 @@
-import { html } from "@deijose/nix-js";
+import { html } from "@elurjs/core";
 
 function CodeCopy() {
   // Use event delegation on document

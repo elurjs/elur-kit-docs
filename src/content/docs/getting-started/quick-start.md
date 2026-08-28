@@ -1,13 +1,13 @@
 ---
 title: Quick Start
-description: Build your first Nix.js Kit app in 5 minutes
+description: Build your first Elur Kit app in 5 minutes
 section: Getting Started
 order: 3
 ---
 
 # Quick Start
 
-This guide walks through building a complete Nix.js Kit app with a page, a data loader, and an interactive island.
+This guide walks through building a complete Elur Kit app with a page, a data loader, and an interactive island.
 
 ## 1. Create the project structure
 
@@ -28,8 +28,8 @@ my-app/
 
 ```ts
 // src/app/layout.ts
-import { html } from "@deijose/nix-js";
-import type { LayoutProps } from "@deijose/nix-js-kit";
+import { html } from "@elurjs/core";
+import type { LayoutProps } from "@elurjs/kit";
 
 export default function RootLayout({ children }: LayoutProps) {
   return html`
@@ -49,10 +49,10 @@ export default function RootLayout({ children }: LayoutProps) {
 
 ```ts
 // src/app/page.data.ts
-import type { PageDataLoad } from "@deijose/nix-js-kit";
+import type { PageDataLoad } from "@elurjs/kit";
 
 export const load: PageDataLoad = async () => {
-  return { title: "Hello Nix.js Kit", count: 42 };
+  return { title: "Hello Elur Kit", count: 42 };
 };
 ```
 
@@ -60,9 +60,9 @@ export const load: PageDataLoad = async () => {
 
 ```ts
 // src/app/page.ts
-import { html } from "@deijose/nix-js";
-import type { PageProps } from "@deijose/nix-js-kit";
-import { island } from "@deijose/nix-js-kit";
+import { html } from "@elurjs/core";
+import type { PageProps } from "@elurjs/kit";
+import { island } from "@elurjs/kit";
 import { load } from "./page.data.ts";
 import Counter from "../islands/Counter";
 
@@ -81,7 +81,7 @@ export default function HomePage({ data }: PageProps<typeof load>) {
 
 ```ts
 // src/islands/Counter.ts
-import { html, signal } from "@deijose/nix-js";
+import { html, signal } from "@elurjs/core";
 
 export default function Counter({ initial }: { initial: number }) {
   const count = signal(initial);
@@ -100,8 +100,8 @@ export default function Counter({ initial }: { initial: number }) {
 
 ```ts
 // src/entry-client.ts
-import { hydrateIslands } from "@deijose/nix-js-kit/island";
-import { startClientRouter } from "@deijose/nix-js-kit/router";
+import { hydrateIslands } from "@elurjs/kit/island";
+import { startClientRouter } from "@elurjs/kit/router";
 import Counter from "./islands/Counter";
 
 hydrateIslands({ Counter });
@@ -109,13 +109,13 @@ startClientRouter();
 ```
 
 :::tip
-If you set `islandsDir` in your Vite config, `nix-js-kit build` auto-scans `src/islands/` and generates the entry for you. You don't need to write it manually.
+If you set `islandsDir` in your Vite config, `elur-kit build` auto-scans `src/islands/` and generates the entry for you. You don't need to write it manually.
 :::
 
 ## 7. Run the dev server
 
 ```bash
-nix-js-kit dev
+elur-kit dev
 ```
 
 Open `http://127.0.0.1:3000`. You should see your page with a working counter.
@@ -123,7 +123,7 @@ Open `http://127.0.0.1:3000`. You should see your page with a working counter.
 ## 8. Build for production
 
 ```bash
-nix-js-kit build
+elur-kit build
 ```
 
 This generates:
@@ -131,20 +131,20 @@ This generates:
 ```text
 dist/
 ├── index.html
-└── _nix-js/
+└── _elur/
     └── entry-client.js
 ```
 
 ## 9. Preview the production build
 
 ```bash
-nix-js-kit preview
+elur-kit preview
 ```
 
 ## 10. Run the SSR server
 
 ```bash
-nix-js-kit start
+elur-kit start
 ```
 
 The SSR server renders pages on demand and serves static assets from `dist/`.

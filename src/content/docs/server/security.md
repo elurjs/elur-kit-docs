@@ -7,18 +7,18 @@ order: 2
 
 # Security
 
-Nix.js Kit includes built-in CSRF protection for server actions, production error sanitization, hardened static serving, default security headers, and body size limits.
+Elur Kit includes built-in CSRF protection for server actions, production error sanitization, hardened static serving, default security headers, and body size limits.
 
 ## CSRF protection
 
-Server actions accept POST requests to `/__nix-js/actions`. Without origin verification, a malicious site could submit forms to your actions on behalf of a logged-in user.
+Server actions accept POST requests to `/__elur/actions`. Without origin verification, a malicious site could submit forms to your actions on behalf of a logged-in user.
 
 ### Origin verification
 
 The `verifyOrigin()` function checks the `Origin` (or `Referer` fallback) header against the `Host` header:
 
 ```ts
-import { verifyOrigin } from "@deijose/nix-js-kit";
+import { verifyOrigin } from "@elurjs/kit";
 
 // In a custom server setup
 const check = verifyOrigin(request);
@@ -32,11 +32,11 @@ if (check.denied) {
 Configure CSRF protection via the `actionSecurity` option:
 
 ```ts
-import { nixJsKit } from "@deijose/nix-js-kit/vite";
+import { elurJsKit } from "@elurjs/kit/vite";
 
 export default defineConfig({
   plugins: [
-    nixJsKit({
+    elurJsKit({
       actionSecurity: {
         enabled: true,          // default: true
         allowedOrigins: [       // additional origins beyond the Host header
@@ -53,7 +53,7 @@ export default defineConfig({
 For the SSR server:
 
 ```ts
-import { createSsrServer } from "@deijose/nix-js-kit";
+import { createSsrServer } from "@elurjs/kit";
 
 const ssr = await createSsrServer({
   actionSecurity: {
@@ -89,9 +89,9 @@ Some frameworks put error data in URL query parameters (`?error=...`). This is p
 
 ### The solution: ephemeral cookies
 
-Nix.js Kit stores action errors in an ephemeral cookie:
+Elur Kit stores action errors in an ephemeral cookie:
 
-- **Cookie name**: `__nix_js_action_error`
+- **Cookie name**: `__elur_js_action_error`
 - **SameSite**: `Lax`
 - **Max-Age**: 15 seconds
 - **HttpOnly**: false (readable by client if needed, but typically consumed server-side)
@@ -100,7 +100,7 @@ The flow:
 
 1. User submits a form
 2. Action calls `fail(400, { message: "Invalid email" })`
-3. Server sets the `__nix_js_action_error` cookie with the error data
+3. Server sets the `__elur_js_action_error` cookie with the error data
 4. Server redirects back to the referring page
 5. `renderPage` reads the cookie, populates `props.form` with the error
 6. The response includes a `Set-Cookie` header that clears the cookie
@@ -110,16 +110,16 @@ The flow:
 
 ```ts
 // src/app/contact/page.ts
-import { html } from "@deijose/nix-js";
-import type { PageProps } from "@deijose/nix-js-kit";
+import { html } from "@elurjs/core";
+import type { PageProps } from "@elurjs/kit";
 
 export default function ContactPage({ form }: PageProps) {
   const error = form as { message?: string } | undefined;
 
   return html`
-    <form action="/__nix-js/actions" method="POST">
-      <input type="hidden" name="__nix_js_action_name" value="submitContact" />
-      <input type="hidden" name="__nix_js_action_page" value="/contact" />
+    <form action="/__elur/actions" method="POST">
+      <input type="hidden" name="__elur_js_action_name" value="submitContact" />
+      <input type="hidden" name="__elur_js_action_page" value="/contact" />
       <input name="email" />
       <button type="submit">Send</button>
     </form>
@@ -160,7 +160,7 @@ Returns a `Set-Cookie` header string for clearing the error cookie.
 
 ### `ACTION_ERROR_COOKIE`
 
-The cookie name constant: `"__nix_js_action_error"`.
+The cookie name constant: `"__elur_js_action_error"`.
 
 ## Production error sanitization
 
@@ -170,7 +170,7 @@ Since v2.0.2, production error responses no longer expose `String(err)` — whic
 - **Production** (`start`/adapters): a generic `500` page with no internal details. The real error is logged server-side with the request ID.
 
 ```ts
-import { toPublicErrorInfo, publicErrorResponse } from "@deijose/nix-js-kit";
+import { toPublicErrorInfo, publicErrorResponse } from "@elurjs/kit";
 
 // In a custom handler
 const info = toPublicErrorInfo(err, { dev: false });
@@ -190,7 +190,7 @@ Never use `String(err)` or `err.stack` in a response body. Always route through 
 - **`Range` / `If-Range`** — partial content with `206 Partial Content` and `Content-Range`. Single range only; unsatisfiable ranges return `416 Range Not Satisfiable`.
 - **`HEAD`** — uniform HEAD responses (headers only, no body) for all static files.
 - **`Accept-Ranges: bytes`** — advertised on every static response.
-- **Immutable caching** — hashed assets (`/_nix-js/...`) get `Cache-Control: public, max-age=31536000, immutable`.
+- **Immutable caching** — hashed assets (`/_elur/...`) get `Cache-Control: public, max-age=31536000, immutable`.
 
 :::note
 Range support means audio/video streaming and large file downloads work correctly without any custom configuration.
@@ -212,11 +212,11 @@ Since v1.3.0, the kit applies a baseline set of security headers to every respon
 Configure or disable headers via `securityHeaders` in your config or handler options:
 
 ```ts
-import { nixJsKit } from "@deijose/nix-js-kit/vite";
+import { elurJsKit } from "@elurjs/kit/vite";
 
 export default defineConfig({
   plugins: [
-    nixJsKit({
+    elurJsKit({
       securityHeaders: {
         contentSecurityPolicy: { "script-src": ["'self'", "'nonce-{nonce}'"] },
         frameOptions: "DENY",
@@ -229,7 +229,7 @@ export default defineConfig({
 To disable security headers entirely:
 
 ```ts
-nixJsKit({ securityHeaders: false })
+elurJsKit({ securityHeaders: false })
 ```
 
 ## Body size limits
@@ -245,7 +245,7 @@ Request bodies are size-limited to prevent denial-of-service attacks. The defaul
 When a body exceeds the limit, the server responds with `413 Payload Too Large` before reading the full body. Override via capabilities:
 
 ```ts
-import { createCapabilities } from "@deijose/nix-js-kit/runtime";
+import { createCapabilities } from "@elurjs/kit/runtime";
 
 const capabilities = createCapabilities({ maxBodySize: 5_000_000 }); // 5 MB
 ```

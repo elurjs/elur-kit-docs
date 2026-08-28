@@ -12,15 +12,15 @@ Since v2.0.2, every runtime path — `dev`, `preview`, `start`, and all four ada
 ## `createWebHandler()`
 
 ```ts
-import { createWebHandler } from "@deijose/nix-js-kit/runtime";
+import { createWebHandler } from "@elurjs/kit/runtime";
 
 const handler = createWebHandler(routes, actions, {
   staticRoot: "./dist",
   lang: "en",
-  clientEntry: "/_nix-js/entry-client.js",
+  clientEntry: "/_elur/entry-client.js",
   renderEndpoint: true,
   securityHeaders: true,
-  cacheDir: "./.nix-js/cache",
+  cacheDir: "./.elur/cache",
   defaultRevalidate: 60,
 });
 
@@ -30,8 +30,8 @@ const response = await handler(request);
 
 ### Responsibilities (in order)
 
-1. **Server actions** — `POST /__nix-js/actions` (CSRF-verified, body-limited).
-2. **SPA render endpoint** — `GET /__nix-js/render?page=<path>` (returns body + head for SPA navigation).
+1. **Server actions** — `POST /__elur/actions` (CSRF-verified, body-limited).
+2. **SPA render endpoint** — `GET /__elur/render?page=<path>` (returns body + head for SPA navigation).
 3. **API routes** — `route.ts` files.
 4. **Static files** — served from `staticRoot` with ETag, Range, HEAD, and immutable caching for hashed assets.
 5. **Dynamic SSR** — unmatched paths are rendered on demand.
@@ -60,7 +60,7 @@ The handler is **pure** — it does not import Node HTTP types. It works in Bun,
 `RequestContext` carries per-request state across middleware, loaders, and actions. It's the single context type used by the unified handler.
 
 ```ts
-import type { RequestContext } from "@deijose/nix-js-kit/runtime";
+import type { RequestContext } from "@elurjs/kit/runtime";
 ```
 
 ### Fields
@@ -126,14 +126,14 @@ const response = ctx.applyToResponse(new Response(html, { headers: { "Content-Ty
 
 ```ts
 import { createServer } from "node:http";
-import { scanRoutes, scanActions, createWebHandler, incomingMessageToRequest } from "@deijose/nix-js-kit/runtime";
+import { scanRoutes, scanActions, createWebHandler, incomingMessageToRequest } from "@elurjs/kit/runtime";
 
 const routes = await scanRoutes("src/app");
 const actions = await scanActions("src/app");
 const handler = createWebHandler(routes, actions, {
   staticRoot: "./dist",
   lang: "en",
-  clientEntry: "/_nix-js/entry-client.js",
+  clientEntry: "/_elur/entry-client.js",
 });
 
 createServer(async (req, res) => {
@@ -170,5 +170,5 @@ import {
   notFound,
   methodNotAllowed,
   serverError,
-} from "@deijose/nix-js-kit/runtime";
+} from "@elurjs/kit/runtime";
 ```

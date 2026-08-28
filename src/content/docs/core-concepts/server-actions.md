@@ -22,12 +22,12 @@ export async function submitContact(data: { name: string; email: string }) {
 
 ## Calling actions from the client
 
-### `nixJsAction()` — reactive handle
+### `elurJsAction()` — reactive handle
 
 ```ts
-import { nixJsAction } from "@deijose/nix-js-kit/action";
+import { elurJsAction } from "@elurjs/kit/action";
 
-const contact = nixJsAction("submitContact", { page: "/contact" });
+const contact = elurJsAction("submitContact", { page: "/contact" });
 
 // In a template:
 html`
@@ -46,7 +46,7 @@ html`
 `
 ```
 
-`nixJsAction` returns:
+`elurJsAction` returns:
 
 - `submit(input)` — calls the action and updates signals
 - `pending` — `Signal<boolean>`, true while running
@@ -56,7 +56,7 @@ html`
 ### `callAction()` — low-level
 
 ```ts
-import { callAction } from "@deijose/nix-js-kit/action";
+import { callAction } from "@elurjs/kit/action";
 
 const result = await callAction("submitContact", { name: "Ada" }, { page: "/contact" });
 ```
@@ -66,8 +66,8 @@ const result = await callAction("submitContact", { name: "Ada" }, { page: "/cont
 Actions are scoped to their page path. The `page` option avoids name collisions:
 
 ```ts
-const contact = nixJsAction("submit", { page: "/contact" });
-const newsletter = nixJsAction("submit", { page: "/newsletter" });
+const contact = elurJsAction("submit", { page: "/contact" });
+const newsletter = elurJsAction("submit", { page: "/newsletter" });
 ```
 
 If you omit `page`, the framework falls back to searching all scanned actions by name.
@@ -75,7 +75,7 @@ If you omit `page`, the framework falls back to searching all scanned actions by
 ## `fail()` and `redirect()`
 
 ```ts
-import { fail, redirect } from "@deijose/nix-js-kit";
+import { fail, redirect } from "@elurjs/kit";
 
 export async function submitContact(data: { email: string }) {
   if (!data.email.includes("@")) {
@@ -102,9 +102,9 @@ redirect(303, "/thank-you");     // (status, url)
 Actions work without JavaScript. Add hidden fields to a plain HTML form:
 
 ```html
-<form action="/__nix-js/actions" method="POST">
-  <input type="hidden" name="__nix_js_action_name" value="submitContact" />
-  <input type="hidden" name="__nix_js_action_page" value="/contact" />
+<form action="/__elur/actions" method="POST">
+  <input type="hidden" name="__elur_js_action_name" value="submitContact" />
+  <input type="hidden" name="__elur_js_action_page" value="/contact" />
   <input name="name" />
   <input name="email" />
   <button type="submit">Send</button>
@@ -118,9 +118,9 @@ The server runs the action and redirects back to the referring page. If the clie
 CSRF protection is enabled by default. The server verifies the `Origin` (or `Referer`) header against the `Host` header:
 
 ```ts
-import { nixJsKit } from "@deijose/nix-js-kit/vite";
+import { elurJsKit } from "@elurjs/kit/vite";
 
-nixJsKit({
+elurJsKit({
   actionSecurity: {
     enabled: true,
     allowedOrigins: ["https://my-app.vercel.app"],
@@ -133,10 +133,10 @@ See [Security](/docs/server/security) for full details.
 
 ## Error handling
 
-Action errors are stored in an ephemeral cookie (`__nix_js_action_error`) instead of URL params:
+Action errors are stored in an ephemeral cookie (`__elur_js_action_error`) instead of URL params:
 
 1. Action calls `fail(400, { message: "Invalid email" })`
-2. Server sets the `__nix_js_action_error` cookie (SameSite=Lax, Max-Age=15s)
+2. Server sets the `__elur_js_action_error` cookie (SameSite=Lax, Max-Age=15s)
 3. Server redirects back to the referring page
 4. `renderPage` reads the cookie, populates `props.form`
 5. Response includes a `Set-Cookie` header that clears the cookie
@@ -146,7 +146,7 @@ Action errors are stored in an ephemeral cookie (`__nix_js_action_error`) instea
 export default function ContactPage({ form }: PageProps) {
   const error = form as { message?: string } | undefined;
   return html`
-    <form action="/__nix-js/actions" method="POST">...</form>
+    <form action="/__elur/actions" method="POST">...</form>
     ${() => error?.message ? html`<p class="error">${error.message}</p>` : null}
   `;
 }
@@ -154,11 +154,11 @@ export default function ContactPage({ form }: PageProps) {
 
 ## Action endpoint
 
-The `POST /__nix-js/actions` endpoint is available in every server mode:
+The `POST /__elur/actions` endpoint is available in every server mode:
 
-- `nix-js-kit dev`
-- `nix-js-kit preview`
-- `nix-js-kit start`
+- `elur-kit dev`
+- `elur-kit preview`
+- `elur-kit start`
 - All deployment adapters (Vercel, Netlify, Bun, Node)
 
 The action name is resolved against the scanned `page.action.ts` modules and the return value is serialized as JSON.

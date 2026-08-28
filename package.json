@@ -1,18 +1,18 @@
 {
-  "name": "nix-js-kit-docs",
+  "name": "elur-kit-docs",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "nix-js-kit dev",
-    "build": "bun run scripts/gen-search-index.ts && nix-js-kit build --lang en && bun run scripts/gen-seo.ts",
-    "preview": "nix-js-kit preview",
-    "start": "nix-js-kit start",
+    "dev": "elur-kit dev",
+    "build": "bun run scripts/gen-search-index.ts && elur-kit build --lang en && bun run scripts/gen-seo.ts",
+    "preview": "elur-kit preview",
+    "start": "elur-kit start",
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@deijose/nix-js": "3.2.1",
-    "@deijose/nix-js-kit": "2.1.1",
+    "@elurjs/core": "^3.5.0",
+    "@elurjs/kit": "^2.4.4",
     "marked": "^16.0.0",
     "zod": "^4.0.0"
   },

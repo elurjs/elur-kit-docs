@@ -26,7 +26,7 @@ Loaders run at build time for SSG and on request for SSR, so secrets are safe th
 
 ```ts
 // src/app/page.data.ts
-import type { PageDataLoad } from "@deijose/nix-js-kit";
+import type { PageDataLoad } from "@elurjs/kit";
 
 export const load: PageDataLoad = async () => {
   const api = process.env.CONTENT_API_URL!;
@@ -40,7 +40,7 @@ export const load: PageDataLoad = async () => {
 ```
 
 :::note
-Loader data is serialized into the HTML (`<script id="nix-js-data">`). Only what you **return** from the loader is exposed to the client — never put secrets in the returned object.
+Loader data is serialized into the HTML (`<script id="elur-data">`). Only what you **return** from the loader is exposed to the client — never put secrets in the returned object.
 :::
 
 ## API routes and server actions
@@ -54,7 +54,7 @@ export function GET() {
 
 ```ts
 // src/app/page.action.ts
-import { fail } from "@deijose/nix-js-kit";
+import { fail } from "@elurjs/kit";
 
 export async function subscribe(email: string) {
   const key = process.env.NEWSLETTER_KEY;
@@ -69,7 +69,7 @@ Middleware runs before API routes and pages, making it the right place for featu
 
 ```ts
 // src/middleware.ts
-import type { Middleware } from "@deijose/nix-js-kit";
+import type { Middleware } from "@elurjs/kit";
 
 export default (async (request, ctx) => {
   ctx.next({
@@ -92,7 +92,7 @@ CONTENT_API_KEY=secret
 
 ### Vercel / Netlify / Bun / Node
 
-Set the same names in the platform dashboard. Adapters inherit the host's environment — no extra configuration in Nix.js Kit.
+Set the same names in the platform dashboard. Adapters inherit the host's environment — no extra configuration in Elur Kit.
 
 ## Client-visible values
 

@@ -13,7 +13,7 @@ Create `route.ts` files to handle HTTP requests (REST APIs, webhooks, etc.).
 
 ```ts
 // src/app/api/posts/route.ts
-import type { RouteHandler } from "@deijose/nix-js-kit";
+import type { RouteHandler } from "@elurjs/kit";
 
 export const GET: RouteHandler = async ({ request }) => {
   const posts = await getAllPosts();
@@ -84,7 +84,7 @@ export const GET: RouteHandler = async ({ request }) => {
 For custom server setups, use `matchApiRoute()` to dispatch:
 
 ```ts
-import { matchApiRoute } from "@deijose/nix-js-kit";
+import { matchApiRoute } from "@elurjs/kit";
 
 const match = matchApiRoute("/api/posts/123", apiRoutes);
 if (match) {
@@ -99,7 +99,7 @@ if (match) {
 
 API routes work in:
 
-- `nix-js-kit dev` (Vite dev server)
-- `nix-js-kit preview`
-- `nix-js-kit start`
+- `elur-kit dev` (Vite dev server)
+- `elur-kit preview`
+- `elur-kit start`
 - All deployment adapters (Vercel, Netlify, Bun, Node)

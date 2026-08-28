@@ -50,7 +50,7 @@
       "Server-side scoped styles",
       "Dark mode"
     ],
-    "excerpt": "Nix.js Kit is unopinionated about CSS. Pages and islands render plain HTML, so any approach works: a single global stylesheet, CSS variables, CSS modules, or utility-first frameworks compiled with Vit"
+    "excerpt": "Elur Kit is unopinionated about CSS. Pages and islands render plain HTML, so any approach works: a single global stylesheet, CSS variables, CSS modules, or utility-first frameworks compiled with Vit"
   },
   {
     "title": "Islands",
@@ -109,7 +109,7 @@
       "Static-site URL conventions",
       "Availability"
     ],
-    "excerpt": "Nix.js Kit ships helpers for the three pillars of on-page SEO: per-page metadata, structured data (JSON-LD), and sitemap/robots files. Metadata generation itself is covered in Metadata API.  returns a"
+    "excerpt": "Elur Kit ships helpers for the three pillars of on-page SEO: per-page metadata, structured data (JSON-LD), and sitemap/robots files. Metadata generation itself is covered in Metadata API.  returns a"
   },
   {
     "title": "SPA Router",
@@ -126,8 +126,8 @@
       "Head merge",
       "Scroll restoration",
       "Modifier keys",
-      "`nix-js:rendered` event",
-      "`/__nix-js/render` endpoint"
+      "`elur:rendered` event",
+      "`/__elur/render` endpoint"
     ],
     "excerpt": "The built-in client router intercepts internal link clicks, fetches page bodies, and swaps  without full page reloads. The router is bundled into the generated client entry automatically when you use "
   },
@@ -154,7 +154,7 @@
       "HMR",
       "Subpath export"
     ],
-    "excerpt": "The content layer brings typed Markdown collections to Nix.js Kit — similar to Astro Content Collections. Install the optional peer dependencies: Create : Add Markdown files to : Since v2.0.4,  scans "
+    "excerpt": "The content layer brings typed Markdown collections to Elur Kit — similar to Astro Content Collections. Install the optional peer dependencies: Create : Add Markdown files to : Since v2.0.4,  scans "
   },
   {
     "title": "API Routes",
@@ -174,7 +174,7 @@
   },
   {
     "title": "Client Runtime",
-    "description": "Nix.js reactivity — templates, signals, effects, and the building blocks behind every page and island",
+    "description": "Elur reactivity — templates, signals, effects, and the building blocks behind every page and island",
     "section": "Core Concepts",
     "slug": "core-concepts/client-runtime",
     "headings": [
@@ -192,7 +192,7 @@
       "Transitions",
       "Where this runs"
     ],
-    "excerpt": "Nix.js Kit is built on Nix.js, a reactive DOM micro-framework with no virtual DOM. Every page, layout, and island you write is a Nix.js template. Understanding these fundamentals unlocks the rest of t"
+    "excerpt": "Elur Kit is built on Elur, a reactive DOM micro-framework with no virtual DOM. Every page, layout, and island you write is a Elur template. Understanding these fundamentals unlocks the rest of t"
   },
   {
     "title": "Data Loading",
@@ -265,7 +265,7 @@
       "Cloudflare KV",
       "Tag-based invalidation"
     ],
-    "excerpt": "Nix.js Kit supports four rendering modes. You can mix them in the same app — each route can use a different mode. When: Build time The kit scans , runs loaders, composes layout chains, and writes stat"
+    "excerpt": "Elur Kit supports four rendering modes. You can mix them in the same app — each route can use a different mode. When: Build time The kit scans , runs loaders, composes layout chains, and writes stat"
   },
   {
     "title": "Routing",
@@ -285,7 +285,7 @@
       "`matchApiRoute(pathname, routes)`",
       "File-to-URL mapping"
     ],
-    "excerpt": "Nix.js Kit uses file-based routing. Files in  are mapped to URLs automatically. | File | URL | | --- | --- | |  |  | |  |  | |  |  | Matches one or more segments: , , etc. Since v2.0.0, you can use an"
+    "excerpt": "Elur Kit uses file-based routing. Files in  are mapped to URLs automatically. | File | URL | | --- | --- | |  |  | |  |  | |  |  | Matches one or more segments: , , etc. Since v2.0.0, you can use an"
   },
   {
     "title": "Server Actions",
@@ -295,7 +295,7 @@
     "headings": [
       "Defining actions",
       "Calling actions from the client",
-      "`nixJsAction()` — reactive handle",
+      "`elurJsAction()` — reactive handle",
       "`callAction()` — low-level",
       "Page scoping",
       "`fail()` and `redirect()`",
@@ -336,7 +336,7 @@
       "What adapters do",
       "Unified Web handler"
     ],
-    "excerpt": "Nix.js Kit includes built-in adapters for the most common deployment platforms. Each adapter generates a self-contained server entry that serves static files and renders pages on demand. Produces a  d"
+    "excerpt": "Elur Kit includes built-in adapters for the most common deployment platforms. Each adapter generates a self-contained server entry that serves static files and renders pages on demand. Produces a  d"
   },
   {
     "title": "Adapter Capabilities",
@@ -357,7 +357,7 @@
   },
   {
     "title": "Installation",
-    "description": "Set up a new Nix.js Kit project",
+    "description": "Set up a new Elur Kit project",
     "section": "Getting Started",
     "slug": "getting-started/installation",
     "headings": [
@@ -375,18 +375,18 @@
   },
   {
     "title": "Introduction",
-    "description": "What is Nix.js Kit and why use it?",
+    "description": "What is Elur Kit and why use it?",
     "section": "Getting Started",
     "slug": "getting-started/introduction",
     "headings": [
-      "Why Nix.js Kit?",
+      "Why Elur Kit?",
       "Next.js conventions, Astro islands",
       "Zero dependencies by default",
       "Features",
       "Project structure",
       "Next steps"
     ],
-    "excerpt": "Nix.js Kit is a full-stack meta-framework built on top of Nix.js. It brings conventions similar to Next.js App Router and Astro to Nix.js — file-based routing, SSG, SSR, ISR, islands, content collecti"
+    "excerpt": "Elur Kit is a full-stack meta-framework built on top of Elur. It brings conventions similar to Next.js App Router and Astro to Elur — file-based routing, SSG, SSR, ISR, islands, content collecti"
   },
   {
     "title": "Project Structure",
@@ -402,11 +402,11 @@
       "`[slug]` — single segment",
       "`[...slug]` — catch-all"
     ],
-    "excerpt": "Nix.js Kit uses file-based conventions. Each file in  maps to a URL or serves a special purpose. | File | Purpose | Required | | --- | --- | --- | |  | Page component (default export) | Yes (for each "
+    "excerpt": "Elur Kit uses file-based conventions. Each file in  maps to a URL or serves a special purpose. | File | Purpose | Required | | --- | --- | --- | |  | Page component (default export) | Yes (for each "
   },
   {
     "title": "Quick Start",
-    "description": "Build your first Nix.js Kit app in 5 minutes",
+    "description": "Build your first Elur Kit app in 5 minutes",
     "section": "Getting Started",
     "slug": "getting-started/quick-start",
     "headings": [
@@ -422,7 +422,7 @@
       "10. Run the SSR server",
       "Next steps"
     ],
-    "excerpt": "This guide walks through building a complete Nix.js Kit app with a page, a data loader, and an interactive island. If you set  in your Vite config,  auto-scans  and generates the entry for you. You do"
+    "excerpt": "This guide walks through building a complete Elur Kit app with a page, a data loader, and an interactive island. If you set  in your Vite config,  auto-scans  and generates the entry for you. You do"
   },
   {
     "title": "Protected Routes with Auth",
@@ -490,7 +490,7 @@
   },
   {
     "title": "API Reference",
-    "description": "Complete API reference for @deijose/nix-js-kit",
+    "description": "Complete API reference for @elurjs/kit",
     "section": "Reference",
     "slug": "reference/api-reference",
     "headings": [
@@ -511,37 +511,37 @@
       "Errors",
       "Client router",
       "Subpath exports",
-      "`@deijose/nix-js-kit/action`",
-      "`@deijose/nix-js-kit/island`",
-      "`@deijose/nix-js-kit/router`",
-      "`@deijose/nix-js-kit/runtime`",
-      "`@deijose/nix-js-kit/content`",
-      "`@deijose/nix-js-kit/image`",
-      "`@deijose/nix-js-kit/vite`",
-      "`@deijose/nix-js-kit/adapters/vercel`",
-      "`@deijose/nix-js-kit/adapters/netlify`",
-      "`@deijose/nix-js-kit/adapters/bun`",
-      "`@deijose/nix-js-kit/adapters/node`"
+      "`@elurjs/kit/action`",
+      "`@elurjs/kit/island`",
+      "`@elurjs/kit/router`",
+      "`@elurjs/kit/runtime`",
+      "`@elurjs/kit/content`",
+      "`@elurjs/kit/image`",
+      "`@elurjs/kit/vite`",
+      "`@elurjs/kit/adapters/vercel`",
+      "`@elurjs/kit/adapters/netlify`",
+      "`@elurjs/kit/adapters/bun`",
+      "`@elurjs/kit/adapters/node`"
     ],
     "excerpt": "Complete reference for all exports from .  (v2.4.2) exposes the actual output directory — the atomic staging temp dir when called via the CLI, not the final . Integration  hooks should write artifacts"
   },
   {
     "title": "Comparison",
-    "description": "How Nix.js Kit compares to Astro and Next.js",
+    "description": "How Elur Kit compares to Astro and Next.js",
     "section": "Reference",
     "slug": "reference/comparison",
     "headings": [
       "Feature matrix",
-      "When to choose Nix.js Kit",
-      "Choose Nix.js Kit if:",
+      "When to choose Elur Kit",
+      "Choose Elur Kit if:",
       "Choose Astro if:",
       "Choose Next.js if:",
       "Philosophy differences",
-      "Nix.js Kit",
+      "Elur Kit",
       "Astro",
       "Next.js"
     ],
-    "excerpt": "| Feature | Nix.js Kit | Astro | Next.js | | --- | --- | --- | --- | | SSG | ✅ | ✅ | ✅ | | SSR | ✅ | ✅ | ✅ | | ISR | ✅ | ✅ | ✅ | | File-based routing | ✅ | ✅ | ✅ | | Dynamic routes | ✅ ,  | ✅ | ✅ | | "
+    "excerpt": "| Feature | Elur Kit | Astro | Next.js | | --- | --- | --- | --- | | SSG | ✅ | ✅ | ✅ | | SSR | ✅ | ✅ | ✅ | | ISR | ✅ | ✅ | ✅ | | File-based routing | ✅ | ✅ | ✅ | | Dynamic routes | ✅ ,  | ✅ | ✅ | | "
   },
   {
     "title": "Troubleshooting",
@@ -565,16 +565,16 @@
       "`ReferenceError: document is not defined` (or `window`)",
       "Island never hydrates",
       "Clicking a link does a full page reload",
-      "Lots of `__nix-js/render` 404s in the console",
+      "Lots of `__elur/render` 404s in the console",
       "Island chunks 404 under `/assets/...`",
       "`[object Object]` in rendered HTML",
       "Styles flash on first navigation",
       "Deployments",
       "Vercel: \"Build error: `_setSSR` not found\"",
-      "Adapter says \"Run nix-js-kit build first\"",
+      "Adapter says \"Run elur-kit build first\"",
       "Static host returns 404 for deep links",
-      "`nix-js-kit adapter` says \"ISR requires a persistent filesystem\"",
-      "`nix-js-kit adapter` says \"image transforms require imageRuntime=true\"",
+      "`elur-kit adapter` says \"ISR requires a persistent filesystem\"",
+      "`elur-kit adapter` says \"image transforms require imageRuntime=true\"",
       "Forms and actions",
       "Action returns 403 \"Cross-origin request blocked\"",
       "Form error values never appear in the page",
@@ -585,7 +585,7 @@
   },
   {
     "title": "Upgrade Guide",
-    "description": "Migrate to newer versions of nix-js-kit",
+    "description": "Migrate to newer versions of elur-kit",
     "section": "Reference",
     "slug": "reference/upgrade-guide",
     "headings": [
@@ -717,7 +717,7 @@
       "Default security headers",
       "Body size limits"
     ],
-    "excerpt": "Nix.js Kit includes built-in CSRF protection for server actions, production error sanitization, hardened static serving, default security headers, and body size limits. Server actions accept POST requ"
+    "excerpt": "Elur Kit includes built-in CSRF protection for server actions, production error sanitization, hardened static serving, default security headers, and body size limits. Server actions accept POST requ"
   },
   {
     "title": "SSR API",
@@ -769,19 +769,19 @@
   },
   {
     "title": "CLI",
-    "description": "Command-line interface reference for nix-js-kit",
+    "description": "Command-line interface reference for elur-kit",
     "section": "Tooling",
     "slug": "tooling/cli",
     "headings": [
       "Commands",
-      "`nix-js-kit build`",
-      "`nix-js-kit dev`",
-      "`nix-js-kit preview`",
-      "`nix-js-kit start`",
-      "`nix-js-kit adapter <name>`",
-      "`nix-js-kit check`",
-      "`nix-js-kit routes`",
-      "`nix-js-kit doctor`",
+      "`elur-kit build`",
+      "`elur-kit dev`",
+      "`elur-kit preview`",
+      "`elur-kit start`",
+      "`elur-kit adapter <name>`",
+      "`elur-kit check`",
+      "`elur-kit routes`",
+      "`elur-kit doctor`",
       "Programmatic API",
       "Bun runtime",
       "Config file (v2.4.0+)"
@@ -790,13 +790,13 @@
   },
   {
     "title": "Vite Plugin",
-    "description": "Official Vite plugin for nix-js-kit",
+    "description": "Official Vite plugin for elur-kit",
     "section": "Tooling",
     "slug": "tooling/vite-plugin",
     "headings": [
       "Setup",
       "Options",
-      "`NixJsKitViteOptions`",
+      "`ElurJsKitViteOptions`",
       "What the plugin does",
       "Dev mode",
       "Build mode",

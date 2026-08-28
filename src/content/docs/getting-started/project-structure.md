@@ -7,7 +7,7 @@ order: 4
 
 # Project Structure
 
-Nix.js Kit uses file-based conventions. Each file in `src/app/` maps to a URL or serves a special purpose.
+Elur Kit uses file-based conventions. Each file in `src/app/` maps to a URL or serves a special purpose.
 
 ## File conventions
 

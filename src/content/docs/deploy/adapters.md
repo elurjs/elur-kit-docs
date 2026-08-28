@@ -7,32 +7,32 @@ order: 1
 
 # Adapters
 
-Nix.js Kit includes built-in adapters for the most common deployment platforms. Each adapter generates a self-contained server entry that serves static files and renders pages on demand.
+Elur Kit includes built-in adapters for the most common deployment platforms. Each adapter generates a self-contained server entry that serves static files and renders pages on demand.
 
 ## Vercel
 
 ```bash
-nix-js-kit build
-nix-js-kit adapter vercel
+elur-kit build
+elur-kit adapter vercel
 ```
 
 Produces a `.vercel/output` directory compatible with the Vercel Build Output API v3:
 
 - `static/` — static files from `dist/`
-- `functions/__nix-js-kit.func/index.js` — bundled SSR function
+- `functions/__elur-kit.func/index.js` — bundled SSR function
 - `config.json` — routing configuration
 
 Programmatic usage:
 
 ```ts
-import { vercelAdapter } from "@deijose/nix-js-kit/adapters/vercel";
+import { vercelAdapter } from "@elurjs/kit/adapters/vercel";
 
 await vercelAdapter.build({
   root: process.cwd(),
   appDir: "src/app",
   islandsDir: "src/islands",
   outDir: "dist",
-  clientEntry: "/_nix-js/entry-client.js",
+  clientEntry: "/_elur/entry-client.js",
   lang: "en",
 });
 ```
@@ -40,26 +40,26 @@ await vercelAdapter.build({
 ## Netlify
 
 ```bash
-nix-js-kit build
-nix-js-kit adapter netlify
+elur-kit build
+elur-kit adapter netlify
 ```
 
 Produces:
 
-- `netlify/functions/__nix-js-kit.mjs` — bundled SSR function (Netlify Functions v2)
+- `netlify/functions/__elur-kit.mjs` — bundled SSR function (Netlify Functions v2)
 - `netlify.toml` — redirects unmatched routes to the function
 
 Static files stay in `dist/` and are served directly by Netlify.
 
 ```ts
-import { netlifyAdapter } from "@deijose/nix-js-kit/adapters/netlify";
+import { netlifyAdapter } from "@elurjs/kit/adapters/netlify";
 
 await netlifyAdapter.build({
   root: process.cwd(),
   appDir: "src/app",
   islandsDir: "src/islands",
   outDir: "dist",
-  clientEntry: "/_nix-js/entry-client.js",
+  clientEntry: "/_elur/entry-client.js",
   lang: "en",
 });
 ```
@@ -67,27 +67,27 @@ await netlifyAdapter.build({
 ## Bun
 
 ```bash
-nix-js-kit build
-nix-js-kit adapter bun
-bun run .nix-js/bun-server.ts
+elur-kit build
+elur-kit adapter bun
+bun run .elur/bun-server.ts
 ```
 
 Generates:
 
-- `.nix-js/bun-index.ts` — SSR handler entry
-- `.nix-js/bun-server.ts` — Bun server serving `dist/` and rendering pages
+- `.elur/bun-index.ts` — SSR handler entry
+- `.elur/bun-server.ts` — Bun server serving `dist/` and rendering pages
 
 The server respects the `PORT` environment variable (default `3000`).
 
 ```ts
-import { bunAdapter } from "@deijose/nix-js-kit/adapters/bun";
+import { bunAdapter } from "@elurjs/kit/adapters/bun";
 
 await bunAdapter.build({
   root: process.cwd(),
   appDir: "src/app",
   islandsDir: "src/islands",
   outDir: "dist",
-  clientEntry: "/_nix-js/entry-client.js",
+  clientEntry: "/_elur/entry-client.js",
   lang: "en",
 });
 ```
@@ -99,24 +99,24 @@ The Bun adapter supports `bun:sqlite` natively, making it ideal for projects usi
 ## Node
 
 ```bash
-nix-js-kit build
-nix-js-kit adapter node
-node .nix-js/node-server.mjs
+elur-kit build
+elur-kit adapter node
+node .elur/node-server.mjs
 ```
 
-Generates a single bundled `.nix-js/node-server.mjs` that serves `dist/` and renders pages on demand. Requires Node 18+.
+Generates a single bundled `.elur/node-server.mjs` that serves `dist/` and renders pages on demand. Requires Node 18+.
 
 The server respects the `PORT` environment variable (default `3000`).
 
 ```ts
-import { nodeAdapter } from "@deijose/nix-js-kit/adapters/node";
+import { nodeAdapter } from "@elurjs/kit/adapters/node";
 
 await nodeAdapter.build({
   root: process.cwd(),
   appDir: "src/app",
   islandsDir: "src/islands",
   outDir: "dist",
-  clientEntry: "/_nix-js/entry-client.js",
+  clientEntry: "/_elur/entry-client.js",
   lang: "en",
 });
 ```
@@ -126,7 +126,7 @@ await nodeAdapter.build({
 You can build a custom adapter using the shared adapter helpers:
 
 ```ts
-import type { Adapter, AdapterOptions } from "@deijose/nix-js-kit";
+import type { Adapter, AdapterOptions } from "@elurjs/kit";
 
 const myAdapter: Adapter = {
   async build(options: AdapterOptions) {
@@ -144,7 +144,7 @@ All adapters share the same pattern:
 1. **Bundle the SSR entry** — embeds the full route table, no runtime filesystem scanning
 2. **Include `layout.data.ts` modules** in the registry
 3. **Preserve action resolution** by page scope
-4. **Serve the `/__nix-js/render` endpoint** (HTML or JSON) for SPA navigation
+4. **Serve the `/__elur/render` endpoint** (HTML or JSON) for SPA navigation
 5. **Forward cookies** to API routes and server actions
 6. **Render custom error pages** (404, 500)
 7. **Run middleware** if `src/middleware.ts` exists
@@ -163,12 +163,12 @@ Since v2.0.2, every runtime path — `dev`, `preview`, `start`, and all four ada
 - **One place to fix bugs** — a fix in `createWebHandler` applies everywhere.
 
 ```ts
-import { createWebHandler } from "@deijose/nix-js-kit/runtime";
+import { createWebHandler } from "@elurjs/kit/runtime";
 
 const handler = createWebHandler(routes, actions, {
   staticRoot: "./dist",
   lang: "en",
-  clientEntry: "/_nix-js/entry-client.js",
+  clientEntry: "/_elur/entry-client.js",
   securityHeaders: true,
 });
 

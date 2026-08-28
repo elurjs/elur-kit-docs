@@ -13,8 +13,8 @@ Each `page.ts` file exports a default component that receives `PageProps`:
 
 ```ts
 // src/app/about/page.ts
-import { html } from "@deijose/nix-js";
-import type { PageProps } from "@deijose/nix-js-kit";
+import { html } from "@elurjs/core";
+import type { PageProps } from "@elurjs/kit";
 import { load } from "./page.data.ts";
 
 export default function AboutPage({ data, params, searchParams }: PageProps<typeof load>) {
@@ -49,8 +49,8 @@ interface PageProps<TData, TLayout> {
 
 ```ts
 // src/app/layout.ts
-import { html } from "@deijose/nix-js";
-import type { LayoutProps } from "@deijose/nix-js-kit";
+import { html } from "@elurjs/core";
+import type { LayoutProps } from "@elurjs/kit";
 
 export default function RootLayout({ children }: LayoutProps) {
   return html`
@@ -89,7 +89,7 @@ interface LayoutProps<TData> {
 
 ```ts
 // src/app/layout.data.ts
-import type { PageDataLoad } from "@deijose/nix-js-kit";
+import type { PageDataLoad } from "@elurjs/kit";
 
 export const load: PageDataLoad = async () => {
   return { siteName: "My Blog", nav: ["home", "about", "blog"] };
@@ -98,8 +98,8 @@ export const load: PageDataLoad = async () => {
 
 ```ts
 // src/app/layout.ts
-import { html } from "@deijose/nix-js";
-import type { LayoutProps } from "@deijose/nix-js-kit";
+import { html } from "@elurjs/core";
+import type { LayoutProps } from "@elurjs/kit";
 import { load } from "./layout.data.ts";
 
 export default function RootLayout({ children, data }: LayoutProps<typeof load>) {
@@ -158,7 +158,7 @@ Create a `*.slot.ts` file next to your `page.ts`. The file name becomes the slot
 
 ```ts
 // src/app/(marketing)/pricing/sidebar.slot.ts
-import { html } from "@deijose/nix-js";
+import { html } from "@elurjs/core";
 
 export default function PricingSidebar() {
   return html`
@@ -179,8 +179,8 @@ The route scanner detects `*.slot.ts` files and passes them to the nearest layou
 
 ```ts
 // src/app/(marketing)/layout.ts
-import { html } from "@deijose/nix-js";
-import type { LayoutProps } from "@deijose/nix-js-kit";
+import { html } from "@elurjs/core";
+import type { LayoutProps } from "@elurjs/kit";
 
 export default function MarketingLayout({ children, slots }: LayoutProps) {
   return html`

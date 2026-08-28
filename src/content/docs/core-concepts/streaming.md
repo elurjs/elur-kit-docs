@@ -17,8 +17,8 @@ Streaming lets the server send the page shell immediately and deliver the real c
 
 1. The server renders the **loading shell** from `loading.ts` and sends it immediately
 2. The client sees paintable UI in one round trip
-3. The shell loads a module script that fetches `/__nix-js/render?page=<current-path>`
-4. When the data is ready, `#app` is replaced with the real page and `nix-js:rendered` fires (islands re-hydrate)
+3. The shell loads a module script that fetches `/__elur/render?page=<current-path>`
+4. When the data is ready, `#app` is replaced with the real page and `elur:rendered` fires (islands re-hydrate)
 
 This is enabled automatically whenever a route has a `loading.ts` file.
 
@@ -26,7 +26,7 @@ This is enabled automatically whenever a route has a `loading.ts` file.
 
 ```ts
 // src/app/blog/[slug]/loading.ts
-import { html } from "@deijose/nix-js";
+import { html } from "@elurjs/core";
 
 export default function BlogPostLoading() {
   return html`
@@ -39,7 +39,7 @@ export default function BlogPostLoading() {
 }
 ```
 
-The loading component renders inside a `#nix-js-loading` placeholder that the shell swaps out. While the real content is being fetched, the shell title is `Loading...`.
+The loading component renders inside a `#elur-loading` placeholder that the shell swaps out. While the real content is being fetched, the shell title is `Loading...`.
 
 ## Full example
 
@@ -52,7 +52,7 @@ src/app/blog/[slug]/
 
 ```ts
 // src/app/blog/[slug]/page.data.ts
-import type { PageDataLoad } from "@deijose/nix-js-kit";
+import type { PageDataLoad } from "@elurjs/kit";
 
 export const load: PageDataLoad = async ({ params }) => {
   // Simulates a slow database query (e.g. 500ms)
@@ -68,8 +68,8 @@ async function fetchPost(slug: string | string[]) {
 
 ```ts
 // src/app/blog/[slug]/page.ts
-import { html } from "@deijose/nix-js";
-import type { PageProps } from "@deijose/nix-js-kit";
+import { html } from "@elurjs/core";
+import type { PageProps } from "@elurjs/kit";
 import { load } from "./page.data";
 
 export default function BlogPost({ data }: PageProps<typeof load>) {
@@ -90,7 +90,7 @@ With the `loading.ts` file in place, the shell paints instantly and the article 
 | --- | --- | --- |
 | `loading.ts` presence | Route segment | Enables streaming for that route |
 | `streaming: false` | `createSsrServer` options | Disables streaming globally (plain render) |
-| `--cache-dir` / `--default-revalidate` | `nix-js-kit start` | ISR caching also applies to the `/__nix-js/render` endpoint |
+| `--cache-dir` / `--default-revalidate` | `elur-kit start` | ISR caching also applies to the `/__elur/render` endpoint |
 
 :::note
 Streaming is **shell + client fetch** — the shell is sent immediately, and the content arrives through the render endpoint. True out-of-order server-side flushing (writing chunks as each async boundary resolves) is on the roadmap; `streamBoundary` below exists as the primitive for it.
@@ -101,7 +101,7 @@ Streaming is **shell + client fetch** — the shell is sent immediately, and the
 `streamBoundary` is an experimental primitive for content that arrives after mount:
 
 ```ts
-import { html, streamBoundary } from "@deijose/nix-js-kit";
+import { html, streamBoundary } from "@elurjs/kit";
 
 export default function Widget() {
   const posts = fetchRecentPosts();

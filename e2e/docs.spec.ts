@@ -28,15 +28,15 @@ test("a docs page renders its content", async ({ page }) => {
   await expect(page.locator("main h1").first()).toBeVisible();
   await expect(page.locator("main article, main .prose, main").first()).toBeVisible();
   // Breadcrumb / title present.
-  await expect(page.locator("body")).toContainText(/Nix\.js Kit|Getting Started/i);
+  await expect(page.locator("body")).toContainText(/Elur Kit|Getting Started/i);
 });
 
 test("islands hydrate (ThemeToggle, MobileDrawer, Search)", async ({ page }) => {
   await page.goto("/docs/getting-started/introduction");
   await page.waitForTimeout(1000);
   const hydrated = await page.evaluate(() =>
-    Array.from(document.querySelectorAll("[data-nix-js-island]")).filter(
-      (el) => (el as HTMLElement).__nix_js_island_dispose,
+    Array.from(document.querySelectorAll("[data-elur-island]")).filter(
+      (el) => (el as HTMLElement).__elur_island_dispose,
     ).length,
   );
   expect(hydrated).toBeGreaterThanOrEqual(2);

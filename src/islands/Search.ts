@@ -1,4 +1,4 @@
-import { html, signal, portal } from "@deijose/nix-js";
+import { html, signal, portal } from "@elurjs/core";
 
 interface SearchEntry {
   slug: string;

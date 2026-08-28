@@ -1,22 +1,22 @@
 ---
 title: CLI
-description: Command-line interface reference for nix-js-kit
+description: Command-line interface reference for elur-kit
 section: Tooling
 order: 1
 ---
 
 # CLI
 
-The `nix-js-kit` binary is available after installing the package.
+The `elur-kit` binary is available after installing the package.
 
 ## Commands
 
-### `nix-js-kit build`
+### `elur-kit build`
 
 Builds the static site and client bundle.
 
 ```bash
-nix-js-kit build
+elur-kit build
 ```
 
 Options:
@@ -28,15 +28,15 @@ Options:
 | `-i, --islands <dir>` | `src/islands` | Islands directory |
 | `-o, --out <dir>` | `dist` | Output directory |
 | `-l, --lang <lang>` | `es` | HTML lang attribute |
-| `--hydrate-import <spec>` | `@deijose/nix-js-kit/island` | Import path for hydrateIslands |
+| `--hydrate-import <spec>` | `@elurjs/kit/island` | Import path for hydrateIslands |
 | `--client-config <path>` | `vite.client.config.ts` (auto) | Vite config for client bundle |
 
-### `nix-js-kit dev`
+### `elur-kit dev`
 
 Starts the dev server with rebuild-on-change. Any source change restarts the worker process.
 
 ```bash
-nix-js-kit dev
+elur-kit dev
 ```
 
 The dev server:
@@ -45,28 +45,28 @@ The dev server:
 - Detects atomic saves (sed/editors) via `rename` events
 - Exits cleanly on SIGTERM
 
-### `nix-js-kit preview`
+### `elur-kit preview`
 
 Serves the static build in production mode. Falls back to on-demand SSR for routes not in `dist/`.
 
 ```bash
-nix-js-kit build
-nix-js-kit preview
+elur-kit build
+elur-kit preview
 ```
 
-### `nix-js-kit start`
+### `elur-kit start`
 
 Runs the SSR server (renders pages on demand, serves static assets from `dist/`).
 
 ```bash
-nix-js-kit build
-nix-js-kit start
+elur-kit build
+elur-kit start
 ```
 
 ISR options:
 
 ```bash
-nix-js-kit start --cache-dir .nix-js/cache --default-revalidate 60
+elur-kit start --cache-dir .elur/cache --default-revalidate 60
 ```
 
 | Flag | Default | Description |
@@ -76,35 +76,35 @@ nix-js-kit start --cache-dir .nix-js/cache --default-revalidate 60
 | `--cache-dir <dir>` | — | ISR cache directory |
 | `--default-revalidate <sec>` | `60` | Default ISR TTL |
 
-### `nix-js-kit adapter <name>`
+### `elur-kit adapter <name>`
 
 Generates deployment configuration for a target platform.
 
 ```bash
-nix-js-kit adapter vercel   # → .vercel/output
-nix-js-kit adapter netlify  # → netlify/functions + netlify.toml
-nix-js-kit adapter bun      # → .nix-js/bun-server.ts
-nix-js-kit adapter node     # → .nix-js/node-server.mjs
+elur-kit adapter vercel   # → .vercel/output
+elur-kit adapter netlify  # → netlify/functions + netlify.toml
+elur-kit adapter bun      # → .elur/bun-server.ts
+elur-kit adapter node     # → .elur/node-server.mjs
 ```
 
 The `adapter` command also runs `validateCapabilities()` at build time, so incompatible host/feature combinations (e.g. ISR on a serverless host with no persistent filesystem) fail fast with a diagnostic message instead of producing a broken deployment. See [Adapter Capabilities](/docs/deploy/capabilities).
 
-### `nix-js-kit check`
+### `elur-kit check`
 
 Runs typecheck + route/config integrity checks. Exits non-zero on errors.
 
 ```bash
-nix-js-kit check
+elur-kit check
 ```
 
 Combines `tsc --noEmit` with route manifest validation (duplicate paths, missing dynamic segment params, invalid file conventions).
 
-### `nix-js-kit routes`
+### `elur-kit routes`
 
 Lists all discovered routes from `src/app/`:
 
 ```bash
-nix-js-kit routes
+elur-kit routes
 ```
 
 Output:
@@ -113,15 +113,15 @@ Output:
 GET  /                  src/app/page.ts
 GET  /blog/:slug        src/app/blog/[slug]/page.ts
 GET  /api/posts         src/app/api/posts/route.ts
-*    /__nix-js/actions  server actions endpoint
+*    /__elur/actions  server actions endpoint
 ```
 
-### `nix-js-kit doctor`
+### `elur-kit doctor`
 
-Diagnoses common project issues — missing peer deps, invalid config, stale build artifacts, version mismatches between `nix-js` and `nix-js-kit`.
+Diagnoses common project issues — missing peer deps, invalid config, stale build artifacts, version mismatches between `elur` and `elur-kit`.
 
 ```bash
-nix-js-kit doctor
+elur-kit doctor
 ```
 
 ## Programmatic API
@@ -129,7 +129,7 @@ nix-js-kit doctor
 You can use the CLI programmatically:
 
 ```ts
-import { run, type CliOptions } from "@deijose/nix-js-kit";
+import { run, type CliOptions } from "@elurjs/kit";
 
 await run({
   command: "build",
@@ -142,22 +142,22 @@ await run({
 
 ## Bun runtime
 
-For Bun-managed projects, the CLI automatically re-executes itself under the Bun runtime. This ensures `bun:sqlite` and other Bun-specific APIs work correctly with `nix-js-kit build/dev/start/preview`.
+For Bun-managed projects, the CLI automatically re-executes itself under the Bun runtime. This ensures `bun:sqlite` and other Bun-specific APIs work correctly with `elur-kit build/dev/start/preview`.
 
 ## Config file (v2.4.0+)
 
 The kit looks for a config file at the project root:
 
-- `nix-js.config.ts` (preferred)
-- `nix-js.config.js`
-- `nix-js.config.mjs`
-- `nix.config.ts` (legacy, emits deprecation warning)
-- `nix.config.js` (legacy)
-- `nix.config.mjs` (legacy)
+- `elur.config.ts` (preferred)
+- `elur.config.js`
+- `elur.config.mjs`
+- `elur.config.ts` (legacy, emits deprecation warning)
+- `elur.config.js` (legacy)
+- `elur.config.mjs` (legacy)
 
 ```ts
-// nix-js.config.ts
-import { defineConfig } from "@deijose/nix-js-kit";
+// elur.config.ts
+import { defineConfig } from "@elurjs/kit";
 
 export default defineConfig({
   interpolation: "auto", // "auto" | "legacy" | "off"
@@ -168,5 +168,5 @@ export default defineConfig({
 ```
 
 :::note
-The generic `nix.config.*` name was a design error that could collide with other tools. v2.4.0 renamed it to `nix-js.config.*`. Legacy files are still detected for backward compatibility but emit a deprecation warning. `nix-js-kit doctor` reports legacy config files as `warn` status.
+The generic `elur.config.*` name was a design error that could collide with other tools. v2.4.0 renamed it to `elur.config.*`. Legacy files are still detected for backward compatibility but emit a deprecation warning. `elur-kit doctor` reports legacy config files as `warn` status.
 :::

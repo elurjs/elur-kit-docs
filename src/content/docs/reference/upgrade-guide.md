@@ -1,6 +1,6 @@
 ---
 title: Upgrade Guide
-description: Migrate to newer versions of nix-js-kit
+description: Migrate to newer versions of elur-kit
 section: Reference
 order: 3
 ---
@@ -17,7 +17,7 @@ islands from hydrating on the client.
 v2.4.4 is a bugfix release. No API changes — just upgrade:
 
 ```bash
-bun add @deijose/nix-js-kit@^2.4.4
+bun add @elurjs/kit@^2.4.4
 ```
 
 ### What was broken in v2.4.3
@@ -37,7 +37,7 @@ bun add @deijose/nix-js-kit@^2.4.4
 ### What v2.4.4 does
 
 1. `"only"` now hydrates immediately like `"load"` in `hydrateIslands()`.
-2. The hydrator detects the absence of `<!--nix-` markers and does a
+2. The hydrator detects the absence of `<!--elur-` markers and does a
    fresh `_render` mount instead of `hydrateTemplate` — the correct
    operation when there's no SSR DOM to hydrate against.
 
@@ -82,7 +82,7 @@ island("Carousel", Carousel, {}, "only")
 island("Chart", Chart, { data }, "visible", { ssr: false })
 
 // 3. isSSR() — guard environment reads (keeps SSR fallback HTML)
-import { isSSR } from "@deijose/nix-js-kit";
+import { isSSR } from "@elurjs/kit";
 function ThemeToggle() {
   const dark = signal(isSSR() ? false : matchMedia("(prefers-color-scheme: dark)").matches);
   // ...
@@ -95,7 +95,7 @@ island("ThemeToggle", ThemeToggle, {}, "load")
 `localStorage`, `navigator`). It does **not** work for
 `document.querySelectorAll(".slide")` of the component's own children —
 the DOM is not inserted when the function body runs. For that, use
-`NixComponent.onMount()` + `ref`, or `directive: "only"`.
+`ElurComponent.onMount()` + `ref`, or `directive: "only"`.
 :::
 
 ### Fallback content
@@ -117,20 +117,20 @@ v2.4.0 removes happy-dom entirely, renames the config file, and fixes CLI bundli
 
 ### Breaking changes
 
-- **`happy-dom` fully removed** — the kit no longer references happy-dom anywhere. SSR uses the core's DOM-free `renderToString` (`@deijose/nix-js/server`) directly, with no DOM fallback. If you had `happy-dom` in your dependencies for SSR, you can remove it.
-- **Config file renamed: `nix.config.*` → `nix-js.config.*`** — the generic `nix.config.ts` name could collide with other tools. The kit now looks for `nix-js.config.{ts,js,mjs}` first. Legacy `nix.config.*` files are still detected but emit a deprecation warning.
+- **`happy-dom` fully removed** — the kit no longer references happy-dom anywhere. SSR uses the core's DOM-free `renderToString` (`@elurjs/core/server`) directly, with no DOM fallback. If you had `happy-dom` in your dependencies for SSR, you can remove it.
+- **Config file renamed: `elur.config.*` → `elur.config.*`** — the generic `elur.config.ts` name could collide with other tools. The kit now looks for `elur.config.{ts,js,mjs}` first. Legacy `elur.config.*` files are still detected but emit a deprecation warning.
 
 ### Migration
 
 ```bash
 # Rename config file
-mv nix.config.ts nix-js.config.ts
+mv elur.config.ts elur.config.ts
 
 # Remove happy-dom if you had it installed for SSR
 bun remove happy-dom
 ```
 
-Run `nix-js-kit doctor` to check for legacy config files and other issues.
+Run `elur-kit doctor` to check for legacy config files and other issues.
 
 ### Fixes
 
@@ -146,38 +146,38 @@ v2.3.0 delegates template interpolation to the Vite plugin when available.
 ### No breaking changes
 
 ```bash
-bun add @deijose/nix-js-kit@^2.3.0
+bun add @elurjs/kit@^2.3.0
 ```
 
 ### What changed
 
-When `@deijose/vite-plugin-nix-js` >= 1.1.0 is installed, the kit's legacy interpolation transform is skipped (the plugin's state-machine lexer takes precedence). The kit's transform remains as a fallback for projects that use the kit without the plugin.
+When `@elurjs/vite-plugin-elur` >= 1.1.0 is installed, the kit's legacy interpolation transform is skipped (the plugin's state-machine lexer takes precedence). The kit's transform remains as a fallback for projects that use the kit without the plugin.
 
 ### Migration
 
 Install the Vite plugin for the best interpolation support:
 
 ```bash
-bun add @deijose/vite-plugin-nix-js@^1.1.0
+bun add @elurjs/vite-plugin-elur@^1.1.0
 ```
 
 ---
 
 ## Upgrading to v2.2.0
 
-v2.2.0 adds native partial attribute interpolation when using Nix.js core >= 3.3.
+v2.2.0 adds native partial attribute interpolation when using Elur core >= 3.3.
 
 ### No breaking changes
 
 ```bash
-bun add @deijose/nix-js-kit@^2.2.0
+bun add @elurjs/kit@^2.2.0
 ```
 
 ### What changed
 
-When the installed Nix.js core exposes `templateFeatures.partialAttributeInterpolation` (core >= 3.3), the kit no longer injects the legacy `nixJsInterpolationPlugin` transform. Partial attributes now run through the runtime's native normalization, preserving fine-grained reactivity.
+When the installed Elur core exposes `templateFeatures.partialAttributeInterpolation` (core >= 3.3), the kit no longer injects the legacy `elurJsInterpolationPlugin` transform. Partial attributes now run through the runtime's native normalization, preserving fine-grained reactivity.
 
-New `interpolation: "auto" | "legacy" | "off"` option on `nixJsKit()`, `buildClientBundle()`, and `transformProjectFiles()`:
+New `interpolation: "auto" | "legacy" | "off"` option on `elurJsKit()`, `buildClientBundle()`, and `transformProjectFiles()`:
 - `"auto"` (default) — uses native when available, legacy otherwise
 - `"legacy"` — forces the old transform for migrations (emits deprecation warning)
 - `"off"` — disables interpolation transform entirely
@@ -191,7 +191,7 @@ v2.1.0 adds five major features: route-level code-splitting, layout slots, cache
 ### No breaking changes
 
 ```bash
-bun add @deijose/nix-js-kit@^2.1.0
+bun add @elurjs/kit@^2.1.0
 ```
 
 ### New features
@@ -202,7 +202,7 @@ bun add @deijose/nix-js-kit@^2.1.0
 
 #### Cache adapters
 
-New `createRedisCacheAdapter()` and `createCloudflareKVCacheAdapter()` in `@deijose/nix-js-kit/cache`. See [Rendering Modes — Cache adapters](/docs/core-concepts/rendering-modes#cache-adapters-v210).
+New `createRedisCacheAdapter()` and `createCloudflareKVCacheAdapter()` in `@elurjs/kit/cache`. See [Rendering Modes — Cache adapters](/docs/core-concepts/rendering-modes#cache-adapters-v210).
 
 #### Real Suspense streaming
 
@@ -216,15 +216,15 @@ The generated client entry uses `import()` per island, producing separate chunks
 
 ## Upgrading to v2.0.x
 
-v2.0 is a major release that adds DOM-free SSR, a unified Web handler, adapter capabilities, image pipeline hardening, island HMR, recursive content collections, and production error sanitization. It requires `@deijose/nix-js@^3.0.0`.
+v2.0 is a major release that adds DOM-free SSR, a unified Web handler, adapter capabilities, image pipeline hardening, island HMR, recursive content collections, and production error sanitization. It requires `@elurjs/core@^3.0.0`.
 
 ### Breaking changes
 
-- **`@deijose/nix-js` peer dependency** — bumped to `^3.0.0` (DOM-free SSR, hydration markers).
-- **SSR is now DOM-free** — `renderToString` no longer uses happy-dom. Templates render directly from descriptors. Hydration markers (`<!--nix-N-->`, `data-nix-e-*`) are emitted by default.
-- **Unified Web handler** — `dev`, `preview`, `start`, and all adapters now share `createWebHandler()`. If you had custom request handling logic that duplicated the CLI pipeline, migrate to `createWebHandler` from `@deijose/nix-js-kit/runtime`.
+- **`@elurjs/core` peer dependency** — bumped to `^3.0.0` (DOM-free SSR, hydration markers).
+- **SSR is now DOM-free** — `renderToString` no longer uses happy-dom. Templates render directly from descriptors. Hydration markers (`<!--elur-N-->`, `data-elur-e-*`) are emitted by default.
+- **Unified Web handler** — `dev`, `preview`, `start`, and all adapters now share `createWebHandler()`. If you had custom request handling logic that duplicated the CLI pipeline, migrate to `createWebHandler` from `@elurjs/kit/runtime`.
 - **Production errors are sanitized** — `String(err)` is no longer used in responses. Use `publicErrorResponse()` for custom error handling.
-- **Log prefixes** — all internal logs now use `[nix-js]` (core) and `[nix-js-kit]` (kit), not `[Nix]`.
+- **Log prefixes** — all internal logs now use `[elur]` (core) and `[elur-kit]` (kit), not `[Elur]`.
 
 ### New features (non-breaking, opt-in)
 
@@ -243,16 +243,16 @@ v2.0 is a major release that adds DOM-free SSR, a unified Web handler, adapter c
 1. Update both packages:
 
 ```bash
-bun add @deijose/nix-js@^3 @deijose/nix-js-kit@^2
+bun add @elurjs/core@^3 @elurjs/kit@^2
 ```
 
-2. Run `nix-js-kit doctor` to diagnose version mismatches and config issues.
-3. Run `nix-js-kit check` to typecheck and validate routes.
-4. Run `nix-js-kit build` to verify the build.
-5. If you have custom servers, migrate to `createWebHandler()` from `@deijose/nix-js-kit/runtime`.
+2. Run `elur-kit doctor` to diagnose version mismatches and config issues.
+3. Run `elur-kit check` to typecheck and validate routes.
+4. Run `elur-kit build` to verify the build.
+5. If you have custom servers, migrate to `createWebHandler()` from `@elurjs/kit/runtime`.
 
 :::note
-The v1 → v2 migration guide with detailed API mapping is in `docs/nix-js-kit/nix-js-kit-v1-v2-migration-guide.md` (draft). The automated migration report tool is planned for a later v2.x release.
+The v1 → v2 migration guide with detailed API mapping is in `docs/elur-kit/elur-kit-v1-v2-migration-guide.md` (draft). The automated migration report tool is planned for a later v2.x release.
 :::
 
 ## Upgrading to v1.3.0
@@ -265,12 +265,12 @@ If you referenced internal identifiers in custom code, update them:
 
 | Old | New | Location |
 | --- | --- | --- |
-| `__nix_action_error` | `__nix_js_action_error` | Action error cookie |
-| `data-nix-head` | `data-nix-js-head` | Head tag marker |
-| `nix-stream-*` | `nix-js-stream-*` | Stream boundary IDs |
+| `__nix_action_error` | `__elur_js_action_error` | Action error cookie |
+| `data-elur-head` | `data-elur-head` | Head tag marker |
+| `elur-stream-*` | `elur-stream-*` | Stream boundary IDs |
 
 :::note
-These are internal identifiers. If you only use the public API (`nixJsAction`, `island()`, `build()`, etc.), no changes are needed.
+These are internal identifiers. If you only use the public API (`elurJsAction`, `island()`, `build()`, etc.), no changes are needed.
 :::
 
 ### New optional peer dependencies
@@ -303,8 +303,8 @@ TypeScript 7 removes `baseUrl` from `tsconfig.json`. Update your `paths` to be r
 {
   "compilerOptions": {
     "paths": {
-      "@deijose/nix-js-kit": ["./node_modules/@deijose/nix-js-kit/dist/lib/index.d.ts"],
-      "@deijose/nix-js-kit/content": ["./node_modules/@deijose/nix-js-kit/dist/lib/content/index.d.ts"]
+      "@elurjs/kit": ["./node_modules/@elurjs/kit/dist/lib/index.d.ts"],
+      "@elurjs/kit/content": ["./node_modules/@elurjs/kit/dist/lib/content/index.d.ts"]
     }
   }
 }
@@ -334,33 +334,33 @@ v1.2.7 renamed public API identifiers for consistency:
 
 | Old | New |
 | --- | --- |
-| `nixAction` | `nixJsAction` |
-| `NixAction` (interface) | `NixJsAction` |
-| `nixKit` (Vite plugin) | `nixJsKit` |
-| `NixKitViteOptions` | `NixJsKitViteOptions` |
+| `elurAction` | `elurJsAction` |
+| `ElurAction` (interface) | `NixJsAction` |
+| `elurKit` (Vite plugin) | `elurJsKit` |
+| `ElurKitViteOptions` | `ElurJsKitViteOptions` |
 
 Update your imports:
 
 ```ts
 // Old
-import { nixAction } from "@deijose/nix-js-kit/action";
+import { elurAction } from "@elurjs/kit/action";
 
 // New
-import { nixJsAction } from "@deijose/nix-js-kit/action";
+import { elurJsAction } from "@elurjs/kit/action";
 ```
 
 ```ts
 // Old
-import { nixKit } from "@deijose/nix-js-kit/vite";
+import { elurKit } from "@elurjs/kit/vite";
 
 // New
-import { nixJsKit } from "@deijose/nix-js-kit/vite";
+import { elurJsKit } from "@elurjs/kit/vite";
 ```
 
 ## General upgrade steps
 
-1. Check the [CHANGELOG](https://github.com/DeijoseDevelop/nix-js-kit/blob/main/nix-js-kit/CHANGELOG.md) for breaking changes
-2. Update the package: `bun add @deijose/nix-js-kit@latest`
+1. Check the [CHANGELOG](https://github.com/elurjs/elur-kit/blob/main/elur-kit/CHANGELOG.md) for breaking changes
+2. Update the package: `bun add @elurjs/kit@latest`
 3. Run `tsc --noEmit` to catch any type errors
-4. Run `nix-js-kit build` to verify the build
+4. Run `elur-kit build` to verify the build
 5. Run your tests

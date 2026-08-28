@@ -1,6 +1,6 @@
 ---
 title: Comparison
-description: How Nix.js Kit compares to Astro and Next.js
+description: How Elur Kit compares to Astro and Next.js
 section: Reference
 order: 2
 ---
@@ -9,7 +9,7 @@ order: 2
 
 ## Feature matrix
 
-| Feature | Nix.js Kit | Astro | Next.js |
+| Feature | Elur Kit | Astro | Next.js |
 | --- | --- | --- | --- |
 | **SSG** | ✅ | ✅ | ✅ |
 | **SSR** | ✅ | ✅ | ✅ |
@@ -41,9 +41,9 @@ order: 2
 | **TypeScript** | ✅ TS 7 (Go) | ✅ TS 5 | ✅ TS 5 |
 | **Adapters** | Vercel, Netlify, Bun, Node | Many | Vercel, Node |
 
-## When to choose Nix.js Kit
+## When to choose Elur Kit
 
-### Choose Nix.js Kit if:
+### Choose Elur Kit if:
 
 - You want **Next.js conventions** (file-based routing, layouts, actions, API routes) **without the React tax**
 - You want **Astro-style islands** with fine-grained signals instead of full hydration
@@ -69,7 +69,7 @@ order: 2
 
 ## Philosophy differences
 
-### Nix.js Kit
+### Elur Kit
 - **Signal-based reactivity** — no virtual DOM, no diffing
 - **Tagged template literals** — no JSX, no compiler step
 - **Zero dependencies** — optional peer deps only for content/images

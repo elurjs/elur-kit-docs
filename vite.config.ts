@@ -1,14 +1,14 @@
 import { defineConfig } from "vite";
-import { nixJsKit } from "@deijose/nix-js-kit/vite";
+import { elurKit } from "@elurjs/kit/vite";
 
 export default defineConfig({
   plugins: [
-    nixJsKit({
+    elurKit({
       appDir: "src/app",
       islandsDir: "src/islands",
       contentDir: "src/content",
-      generatedEntry: ".nix-js/entry-client.ts",
-      clientEntry: "/_nix-js/entry-client.js",
+      generatedEntry: ".elur/entry-client.ts",
+      clientEntry: "/_elur/entry-client.js",
       lang: "en",
     }),
   ],

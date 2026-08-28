@@ -7,17 +7,17 @@ order: 3
 
 # SSR Server
 
-The `createSsrServer()` function gives you a programmatic Node HTTP server that renders pages on demand. This is what `nix-js-kit start` uses internally.
+The `createSsrServer()` function gives you a programmatic Node HTTP server that renders pages on demand. This is what `elur-kit start` uses internally.
 
 ## Basic usage
 
 ```ts
-import { createSsrServer } from "@deijose/nix-js-kit";
+import { createSsrServer } from "@elurjs/kit";
 
 const ssr = await createSsrServer({
   appDir: "./src/app",
   publicDir: "./dist",
-  clientEntry: "/_nix-js/entry-client.js",
+  clientEntry: "/_elur/entry-client.js",
   port: 3000,
 });
 
@@ -33,7 +33,7 @@ console.log("Server running at http://127.0.0.1:3000");
 | --- | --- | --- | --- |
 | `appDir` | `string` | `"src/app"` | Pages directory |
 | `publicDir` | `string` | `"dist"` | Static files directory |
-| `clientEntry` | `string` | `"/_nix-js/entry-client.js"` | Client bundle path |
+| `clientEntry` | `string` | `"/_elur/entry-client.js"` | Client bundle path |
 | `port` | `number` | `3000` | Server port |
 | `host` | `string` | `"127.0.0.1"` | Server host |
 | `lang` | `string` | `"es"` | HTML lang attribute |
@@ -51,8 +51,8 @@ Enable ISR by setting `cacheDir` and `defaultRevalidate`:
 const ssr = await createSsrServer({
   appDir: "./src/app",
   publicDir: "./dist",
-  clientEntry: "/_nix-js/entry-client.js",
-  cacheDir: ".nix-js/cache",
+  clientEntry: "/_elur/entry-client.js",
+  cacheDir: ".elur/cache",
   defaultRevalidate: 60, // revalidate every 60 seconds
 });
 ```
@@ -71,13 +71,13 @@ export const revalidate = 300; // 5 minutes for this page
 
 ## Streaming
 
-Streaming is enabled by default when a `loading.ts` file exists in a route. The server renders the loading shell immediately and the client fetches the real content from `/__nix-js/render`.
+Streaming is enabled by default when a `loading.ts` file exists in a route. The server renders the loading shell immediately and the client fetches the real content from `/__elur/render`.
 
 ```ts
 const ssr = await createSsrServer({
   appDir: "./src/app",
   publicDir: "./dist",
-  clientEntry: "/_nix-js/entry-client.js",
+  clientEntry: "/_elur/entry-client.js",
   streaming: true, // explicitly enable
 });
 ```
@@ -103,19 +103,19 @@ import {
   getCachedHtml,
   setCachedHtml,
   clearCache,
-} from "@deijose/nix-js-kit";
+} from "@elurjs/kit";
 
 // Check if a page is cached
-const cached = await getCachedHtml("/blog/hello-world", ".nix-js/cache");
+const cached = await getCachedHtml("/blog/hello-world", ".elur/cache");
 if (cached) {
   // Serve cached HTML
 }
 
 // Manually cache a page
-await setCachedHtml("/blog/hello-world", html, ".nix-js/cache", 60);
+await setCachedHtml("/blog/hello-world", html, ".elur/cache", 60);
 
 // Clear the entire cache
-await clearCache(".nix-js/cache");
+await clearCache(".elur/cache");
 ```
 
 ## Custom server integration
@@ -123,14 +123,14 @@ await clearCache(".nix-js/cache");
 You can embed the SSR server in a custom Node app:
 
 ```ts
-import { createSsrServer } from "@deijose/nix-js-kit";
+import { createSsrServer } from "@elurjs/kit";
 import { createServer } from "node:http";
 
 async function main() {
   const ssr = await createSsrServer({
     appDir: "./src/app",
     publicDir: "./dist",
-    clientEntry: "/_nix-js/entry-client.js",
+    clientEntry: "/_elur/entry-client.js",
     port: 3000,
   });
 

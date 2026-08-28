@@ -13,7 +13,7 @@ Data loaders run on the server and provide data to your pages. Create a `page.da
 
 ```ts
 // src/app/page.data.ts
-import type { PageDataLoad } from "@deijose/nix-js-kit";
+import type { PageDataLoad } from "@elurjs/kit";
 
 export const load: PageDataLoad = async () => {
   return { title: "Hello World", posts: ["a", "b", "c"] };
@@ -22,8 +22,8 @@ export const load: PageDataLoad = async () => {
 
 ```ts
 // src/app/page.ts
-import { html } from "@deijose/nix-js";
-import type { PageProps } from "@deijose/nix-js-kit";
+import { html } from "@elurjs/core";
+import type { PageProps } from "@elurjs/kit";
 import { load } from "./page.data.ts";
 
 export default function HomePage({ data }: PageProps<typeof load>) {
@@ -63,15 +63,15 @@ interface LoadContext {
 ```
 
 :::note
-The `request` object is available in SSR (`nix-js-kit start`), streaming, and the Vite dev server. In pure SSG (`nix-js-kit build`), it's `undefined` because there's no HTTP request.
+The `request` object is available in SSR (`elur-kit start`), streaming, and the Vite dev server. In pure SSG (`elur-kit build`), it's `undefined` because there's no HTTP request.
 :::
 
 ### `RequestContext` (v2)
 
-Since v2.0.0, the unified Web handler exposes a richer `RequestContext` that carries per-request state across middleware, loaders, and actions. It's available from `@deijose/nix-js-kit/runtime`:
+Since v2.0.0, the unified Web handler exposes a richer `RequestContext` that carries per-request state across middleware, loaders, and actions. It's available from `@elurjs/kit/runtime`:
 
 ```ts
-import type { RequestContext } from "@deijose/nix-js-kit/runtime";
+import type { RequestContext } from "@elurjs/kit/runtime";
 
 // Fields:
 //   params      — RouteParams (dynamic segment values)
@@ -88,7 +88,7 @@ import type { RequestContext } from "@deijose/nix-js-kit/runtime";
 Middleware and the unified handler use `RequestContext` internally. Loaders receive a `LoadContext` view (backwards compatible); if you need the full context (e.g. `signal` for abortable fetches), access it via the runtime entry:
 
 ```ts
-import { streamBoundary } from "@deijose/nix-js-kit";
+import { streamBoundary } from "@elurjs/kit";
 
 export const load = async ({ params, request }) => {
   // Use request.signal for abortable data fetching
@@ -103,7 +103,7 @@ export const load = async ({ params, request }) => {
 
 ```ts
 // src/app/blog/[slug]/page.data.ts
-import type { PageDataLoad } from "@deijose/nix-js-kit";
+import type { PageDataLoad } from "@elurjs/kit";
 
 export const load: PageDataLoad = async ({ params }) => {
   const post = await getPost(params.slug as string);
@@ -113,7 +113,7 @@ export const load: PageDataLoad = async ({ params }) => {
 
 ```ts
 // src/app/blog/[slug]/page.ts
-import type { GenerateStaticParams } from "@deijose/nix-js-kit";
+import type { GenerateStaticParams } from "@elurjs/kit";
 
 export const generateStaticParams: GenerateStaticParams = async () => {
   const posts = await getAllPosts();

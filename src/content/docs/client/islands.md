@@ -13,7 +13,7 @@ Islands are interactive components that hydrate independently. The rest of the p
 
 ```ts
 // src/islands/Counter.ts
-import { html, signal } from "@deijose/nix-js";
+import { html, signal } from "@elurjs/core";
 
 export default function Counter({ initial }: { initial: number }) {
   const count = signal(initial);
@@ -30,7 +30,7 @@ export default function Counter({ initial }: { initial: number }) {
 ## Using an island in a page
 
 ```ts
-import { island } from "@deijose/nix-js-kit";
+import { island } from "@elurjs/kit";
 import Counter from "../islands/Counter";
 
 export default function HomePage() {
@@ -53,7 +53,7 @@ island(
   directive?: "load" | "idle" | "visible" | "only",  // hydration trigger
   options?: {             // (v2.4.3+) SSR strategy and fallback
     ssr?: boolean,        // default true (false when directive is "only")
-    fallback?: NixTemplate | string,  // HTML when SSR is skipped or component returns null
+    fallback?: ElurTemplate | string,  // HTML when SSR is skipped or component returns null
   },
 )
 ```
@@ -90,7 +90,7 @@ are provided, mirroring Astro `client:only` and Next.js
 // Client-only, hydrates on load, empty fallback
 island("Carousel", Carousel, { slides }, "only")
 
-// Client-only + fallback HTML (string or NixTemplate)
+// Client-only + fallback HTML (string or ElurTemplate)
 island("Carousel", Carousel, { slides }, "only", {
   fallback: "<div class=\"skeleton\" />",
 })
@@ -113,7 +113,7 @@ as a workaround.
 
 ### `fallback` option
 
-`options.fallback` accepts a plain string or a `NixTemplate` (reactive,
+`options.fallback` accepts a plain string or a `ElurTemplate` (reactive,
 with signals). It is rendered when:
 
 - SSR is skipped (`"only"` or `ssr: false`), or
@@ -132,8 +132,8 @@ For components that only need *environment* reads (`window.matchMedia`,
 instead of skipping SSR entirely — this preserves the SSR fallback HTML:
 
 ```ts
-import { html, signal } from "@deijose/nix-js";
-import { isSSR } from "@deijose/nix-js-kit";
+import { html, signal } from "@elurjs/core";
+import { isSSR } from "@elurjs/kit";
 
 function ThemeToggle() {
   const prefersDark = isSSR()
@@ -152,7 +152,7 @@ works for environment reads. `document.querySelectorAll(".slide")` of
 the component's own children will **not** work with `isSSR()` because
 the DOM is not inserted when the function body runs (neither on the
 server nor during hydration). For DOM queries of own children, use
-`NixComponent.onMount()` + `ref` — `onMount` runs after the DOM is
+`ElurComponent.onMount()` + `ref` — `onMount` runs after the DOM is
 inserted, the equivalent of React's `useEffect`.
 :::
 
@@ -165,11 +165,11 @@ swallowed. This matches Astro and Next.js, which never `try/catch` to
 "auto-detect" client-only components:
 
 ```text
-[nix-js-kit] Island "Carousel" threw during SSR: document is not defined
+[elur-kit] Island "Carousel" threw during SSR: document is not defined
   If the component accesses browser-only globals (document, window, etc.),
   use directive: "only" or options: { ssr: false } to skip server rendering.
   For environment reads (matchMedia, localStorage, navigator) you may guard
-  the access with isSSR() from "@deijose/nix-js-kit".
+  the access with isSSR() from "@elurjs/kit".
 ```
 
 ## Hydrating on the client
@@ -178,7 +178,7 @@ swallowed. This matches Astro and Next.js, which never `try/catch` to
 
 ```ts
 // src/entry-client.ts
-import { hydrateIslands } from "@deijose/nix-js-kit/island";
+import { hydrateIslands } from "@elurjs/kit/island";
 import Counter from "./islands/Counter";
 
 hydrateIslands({ Counter });
@@ -186,13 +186,13 @@ hydrateIslands({ Counter });
 
 ### Auto island scan
 
-If you set `islandsDir` in your build config, `nix-js-kit build` scans `src/islands/` and generates the entry for you:
+If you set `islandsDir` in your build config, `elur-kit build` scans `src/islands/` and generates the entry for you:
 
 ```ts
 await build({
   appDir: "./src/app",
   islandsDir: "./src/islands",
-  generatedEntry: "./.nix-js/entry-client.ts",
+  generatedEntry: "./.elur/entry-client.ts",
 });
 ```
 
@@ -203,14 +203,14 @@ The registry name is the path relative to `islandsDir`:
 
 ## Island disposal
 
-Before the SPA router swaps `#app.innerHTML`, old island effects are disposed via the `__nix_js_island_dispose` marker. This prevents leaked effects and stale DOM writes after navigation.
+Before the SPA router swaps `#app.innerHTML`, old island effects are disposed via the `__elur_js_island_dispose` marker. This prevents leaked effects and stale DOM writes after navigation.
 
 ## `lazyIsland()` — deferred component loading
 
 Since v2.0.2, the generated registry uses a discriminated `{ load }` lazy form so island modules are imported on demand without probing the component function (which could cause side effects or duplicate signal creation):
 
 ```ts
-import { lazyIsland } from "@deijose/nix-js-kit/island";
+import { lazyIsland } from "@elurjs/kit/island";
 
 const Counter = lazyIsland(() => import("./Counter").then((m) => m.default));
 
@@ -262,16 +262,16 @@ island("ConditionalWidget", ConditionalWidget, { show: false }, "load", {
 ## Lower-level APIs
 
 ```ts
-import { scanIslands, generateClientEntry } from "@deijose/nix-js-kit";
+import { scanIslands, generateClientEntry } from "@elurjs/kit";
 
 const islands = await scanIslands("./src/islands");
-await generateClientEntry({ islands, outFile: "./.nix-js/entry-client.ts" });
+await generateClientEntry({ islands, outFile: "./.elur/entry-client.ts" });
 ```
 
 ## Subpath export
 
 ```ts
-import { hydrateIslands } from "@deijose/nix-js-kit/island";
+import { hydrateIslands } from "@elurjs/kit/island";
 ```
 
 This subpath ensures the client bundle doesn't pull server-only code.

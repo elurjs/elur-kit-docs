@@ -1,13 +1,13 @@
 ---
 title: Client Runtime
-description: Nix.js reactivity — templates, signals, effects, and the building blocks behind every page and island
+description: Elur reactivity — templates, signals, effects, and the building blocks behind every page and island
 section: Core Concepts
 order: 8
 ---
 
 # Client Runtime
 
-Nix.js Kit is built on [Nix.js](https://nix-js.dev/), a reactive DOM micro-framework with no virtual DOM. Every page, layout, and island you write is a Nix.js template. Understanding these fundamentals unlocks the rest of the framework.
+Elur Kit is built on [Elur](https://elur.dev/), a reactive DOM micro-framework with no virtual DOM. Every page, layout, and island you write is a Elur template. Understanding these fundamentals unlocks the rest of the framework.
 
 The entire runtime is **~15 KB** and has zero dependencies.
 
@@ -17,10 +17,10 @@ Templates are tagged template literals. Interpolations are escaped by default �
 
 ```ts
 // src/app/page.ts
-import { html } from "@deijose/nix-js";
+import { html } from "@elurjs/core";
 
 export default function HomePage() {
-  const name = "Nix";
+  const name = "Elur";
   return html`<h1>Hello, ${name}!</h1>`;
 }
 ```
@@ -51,7 +51,7 @@ html`
 
 ### Partial interpolation in attributes
 
-Partial interpolations inside an attribute value work natively on Nix.js core ≥ 3.3 (detected via `templateFeatures.partialAttributeInterpolation`):
+Partial interpolations inside an attribute value work natively on Elur core ≥ 3.3 (detected via `templateFeatures.partialAttributeInterpolation`):
 
 ```ts
 html`<a href="/blog/${slug}">Read</a>`
@@ -64,7 +64,7 @@ Each dynamic segment is coerced with `String()` and the composed value is writte
 A signal is a reactive container. Reading it inside a template subscribes that part of the DOM; writing it updates only the affected nodes.
 
 ```ts
-import { html, signal } from "@deijose/nix-js";
+import { html, signal } from "@elurjs/core";
 
 function Counter() {
   const count = signal(0);
@@ -85,7 +85,7 @@ function Counter() {
 `computed()` memoizes derived values and recomputes only when its dependencies change:
 
 ```ts
-import { html, signal, computed } from "@deijose/nix-js";
+import { html, signal, computed } from "@elurjs/core";
 
 function Cart() {
   const items = signal<number[]>([2, 3, 5]);
@@ -100,7 +100,7 @@ function Cart() {
 `effect()` runs a callback whenever its signal dependencies change. It returns a dispose function:
 
 ```ts
-import { signal, effect } from "@deijose/nix-js";
+import { signal, effect } from "@elurjs/core";
 
 const theme = signal("dark");
 const dispose = effect(() => {
@@ -116,7 +116,7 @@ Effects created inside islands are disposed automatically when the island is rem
 ## Conditional rendering with `showWhen`
 
 ```ts
-import { html, signal, showWhen } from "@deijose/nix-js";
+import { html, signal, showWhen } from "@elurjs/core";
 
 function Alert() {
   const visible = signal(false);
@@ -137,7 +137,7 @@ ${() => visible.value ? html`<div class="alert">Heads up</div>` : null}
 `repeat()` renders a keyed list with efficient DOM diffing. Items are keyed by `keyFn` so re-orders, inserts, and removals move existing DOM nodes instead of recreating them:
 
 ```ts
-import { html, repeat } from "@deijose/nix-js";
+import { html, repeat } from "@elurjs/core";
 
 function TodoList({ todos }: { todos: { id: number; text: string }[] }) {
   return html`
@@ -157,7 +157,7 @@ function TodoList({ todos }: { todos: { id: number; text: string }[] }) {
 `ref()` gives you a direct reference to a DOM element after mount:
 
 ```ts
-import { html, ref } from "@deijose/nix-js";
+import { html, ref } from "@elurjs/core";
 
 function Search() {
   const input = ref<HTMLInputElement>();
@@ -176,7 +176,7 @@ function Search() {
 `portal(template, container)` renders content into a different DOM location — commonly `document.body` to escape overflow clipping. The search modal in this documentation uses a portal for exactly that reason:
 
 ```ts
-import { html, signal, portal } from "@deijose/nix-js";
+import { html, signal, portal } from "@elurjs/core";
 
 function Modal() {
   const open = signal(false);
@@ -193,7 +193,7 @@ function Modal() {
 `transition()` wraps dynamic content with a mount/exit animation:
 
 ```ts
-import { html, signal, transition } from "@deijose/nix-js";
+import { html, signal, transition } from "@elurjs/core";
 
 function Tabs() {
   const tab = signal("a");

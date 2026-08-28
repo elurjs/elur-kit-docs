@@ -7,7 +7,7 @@ order: 1
 
 # Content Layer
 
-The content layer brings typed Markdown collections to Nix.js Kit — similar to Astro Content Collections.
+The content layer brings typed Markdown collections to Elur Kit — similar to Astro Content Collections.
 
 ## Setup
 
@@ -22,7 +22,7 @@ bun add marked zod
 Create `src/content/config.ts`:
 
 ```ts
-import { defineCollection } from "@deijose/nix-js-kit/content";
+import { defineCollection } from "@elurjs/kit/content";
 import { z } from "zod";
 
 export const collections = {
@@ -56,7 +56,7 @@ src/content/
 title: Hello World
 description: My first blog post
 date: 2025-01-15
-tags: ["intro", "nix-js"]
+tags: ["intro", "elur"]
 ---
 
 # Hello World
@@ -69,7 +69,7 @@ This is my first blog post written in Markdown.
 ### `getCollection(name)`
 
 ```ts
-import { getCollection } from "@deijose/nix-js-kit/content";
+import { getCollection } from "@elurjs/kit/content";
 
 const posts = await getCollection("blog");
 // Returns all entries, sorted by date descending (if date exists)
@@ -106,7 +106,7 @@ Nested slugs map directly to URL paths, making it trivial to build docs sites or
 ### `getEntry(collection, slug)`
 
 ```ts
-import { getEntry } from "@deijose/nix-js-kit/content";
+import { getEntry } from "@elurjs/kit/content";
 
 const post = await getEntry("blog", "hello-world");
 if (!post) throw new Response("Not Found", { status: 404 });
@@ -115,7 +115,7 @@ if (!post) throw new Response("Not Found", { status: 404 });
 ### `getEntries(collection, slugs)`
 
 ```ts
-import { getEntries } from "@deijose/nix-js-kit/content";
+import { getEntries } from "@elurjs/kit/content";
 
 const featured = await getEntries("blog", ["hello-world", "second-post"]);
 ```
@@ -125,7 +125,7 @@ const featured = await getEntries("blog", ["hello-world", "second-post"]);
 ### `renderEntryHTML(entry)`
 
 ```ts
-import { getEntry, renderEntryHTML } from "@deijose/nix-js-kit/content";
+import { getEntry, renderEntryHTML } from "@elurjs/kit/content";
 
 const post = await getEntry("blog", "hello-world");
 const html = await renderEntryHTML(post);
@@ -134,7 +134,7 @@ const html = await renderEntryHTML(post);
 ### `renderMarkdown(source)`
 
 ```ts
-import { renderMarkdown } from "@deijose/nix-js-kit/content";
+import { renderMarkdown } from "@elurjs/kit/content";
 
 const html = await renderMarkdown("# Hello\n\nThis is **bold**.");
 ```
@@ -144,7 +144,7 @@ const html = await renderMarkdown("# Hello\n\nThis is **bold**.");
 Inject trusted HTML without escaping:
 
 ```ts
-import { raw } from "@deijose/nix-js-kit/content";
+import { raw } from "@elurjs/kit/content";
 
 export default function BlogPost({ data }) {
   return html`
@@ -164,7 +164,7 @@ export default function BlogPost({ data }) {
 
 ```ts
 // src/content/config.ts
-import { defineCollection } from "@deijose/nix-js-kit/content";
+import { defineCollection } from "@elurjs/kit/content";
 import { z } from "zod";
 
 export const collections = {
@@ -180,7 +180,7 @@ export const collections = {
 
 ```ts
 // src/app/blog/[slug]/page.data.ts
-import { getEntry, renderEntryHTML } from "@deijose/nix-js-kit/content";
+import { getEntry, renderEntryHTML } from "@elurjs/kit/content";
 
 export const load = async ({ params }) => {
   const post = await getEntry("blog", params.slug as string);
@@ -192,9 +192,9 @@ export const load = async ({ params }) => {
 
 ```ts
 // src/app/blog/[slug]/page.ts
-import { html } from "@deijose/nix-js";
-import type { PageProps } from "@deijose/nix-js-kit";
-import { raw } from "@deijose/nix-js-kit/content";
+import { html } from "@elurjs/core";
+import type { PageProps } from "@elurjs/kit";
+import { raw } from "@elurjs/kit/content";
 import { load } from "./page.data.ts";
 
 export default function BlogPost({ data }: PageProps<typeof load>) {
@@ -240,5 +240,5 @@ import {
   getEntry,
   renderEntryHTML,
   raw,
-} from "@deijose/nix-js-kit/content";
+} from "@elurjs/kit/content";
 ```

@@ -14,7 +14,7 @@ Invalid or incompatible capability combinations **fail at build time** with a di
 ## `AdapterCapabilities`
 
 ```ts
-import type { AdapterCapabilities } from "@deijose/nix-js-kit/runtime";
+import type { AdapterCapabilities } from "@elurjs/kit/runtime";
 
 interface AdapterCapabilities {
   /** Whether the host supports streaming responses (ReadableStream bodies). */
@@ -46,7 +46,7 @@ import {
   SERVERLESS_CAPABILITIES,
   EDGE_CAPABILITIES,
   createCapabilities,
-} from "@deijose/nix-js-kit/runtime";
+} from "@elurjs/kit/runtime";
 
 // Use a preset
 const caps = SERVERLESS_CAPABILITIES;
@@ -66,7 +66,7 @@ const custom = createCapabilities({
 Validates a capability declaration against the features your app uses. The CLI `adapter` command runs this automatically at build time:
 
 ```ts
-import { validateCapabilities, SERVERLESS_CAPABILITIES } from "@deijose/nix-js-kit/runtime";
+import { validateCapabilities, SERVERLESS_CAPABILITIES } from "@elurjs/kit/runtime";
 
 const result = validateCapabilities(SERVERLESS_CAPABILITIES, {
   isr: true,       // requires persistent filesystem
@@ -120,7 +120,7 @@ The framework checks capabilities before enabling features:
 If you build a custom adapter, declare its capabilities:
 
 ```ts
-import { createCapabilities, type Adapter } from "@deijose/nix-js-kit";
+import { createCapabilities, type Adapter } from "@elurjs/kit";
 
 const myAdapter: Adapter = {
   capabilities: createCapabilities({
@@ -137,7 +137,7 @@ const myAdapter: Adapter = {
 ```
 
 :::tip
-Run `nix-js-kit adapter <name>` to validate capabilities at build time. The command reports any incompatible feature/capability combinations before you deploy.
+Run `elur-kit adapter <name>` to validate capabilities at build time. The command reports any incompatible feature/capability combinations before you deploy.
 :::
 
 ## Subpath export
@@ -156,5 +156,5 @@ import {
   type FilesystemCapability,
   type CapabilityOptions,
   type CapabilityDiagnostics,
-} from "@deijose/nix-js-kit/runtime";
+} from "@elurjs/kit/runtime";
 ```

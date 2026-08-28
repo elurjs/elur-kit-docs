@@ -1,4 +1,4 @@
-import { defineCollection } from "@deijose/nix-js-kit/content";
+import { defineCollection } from "@elurjs/kit/content";
 import { z } from "zod";
 
 export const collections = {

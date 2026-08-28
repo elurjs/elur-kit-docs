@@ -1,7 +1,7 @@
 {
-    "name": "Nix.js Kit Docs",
-    "short_name": "Nix.js Kit",
-    "description": "Full-stack meta-framework for Nix.js",
+    "name": "Elur Kit Docs",
+    "short_name": "Elur Kit",
+    "description": "Full-stack meta-framework for Elur",
     "theme_color": "#2d21a6",
     "background_color": "#0f0f1e",
     "display": "standalone",

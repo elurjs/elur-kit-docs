@@ -7,7 +7,7 @@ order: 3
 
 # Styling
 
-Nix.js Kit is unopinionated about CSS. Pages and islands render plain HTML, so any approach works: a single global stylesheet, CSS variables, CSS modules, or utility-first frameworks compiled with Vite. This page covers the patterns that work well with the framework's architecture.
+Elur Kit is unopinionated about CSS. Pages and islands render plain HTML, so any approach works: a single global stylesheet, CSS variables, CSS modules, or utility-first frameworks compiled with Vite. This page covers the patterns that work well with the framework's architecture.
 
 ## Global CSS
 

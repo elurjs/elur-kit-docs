@@ -7,7 +7,7 @@ order: 1
 
 # Routing
 
-Nix.js Kit uses file-based routing. Files in `src/app/` are mapped to URLs automatically.
+Elur Kit uses file-based routing. Files in `src/app/` are mapped to URLs automatically.
 
 ## Static routes
 
@@ -28,12 +28,12 @@ src/app/blog/[slug]/page.ts  →  /blog/:slug
 ```ts
 // src/app/blog/[slug]/page.ts
 // src/app/blog/[slug]/page.ts
-import { html } from "@deijose/nix-js";
-import type { PageProps, GenerateStaticParams } from "@deijose/nix-js-kit";
+import { html } from "@elurjs/core";
+import type { PageProps, GenerateStaticParams } from "@elurjs/kit";
 
 export const generateStaticParams: GenerateStaticParams = async () => [
   { slug: "hello-world" },
-  { slug: "nix-js-kit" },
+  { slug: "elur-kit" },
 ];
 
 export default function BlogPost({ params }: PageProps) {
@@ -118,7 +118,7 @@ export const generateStaticParams = async () => [
 ### `matchRoute(pathname, routes)`
 
 ```ts
-import { matchRoute } from "@deijose/nix-js-kit";
+import { matchRoute } from "@elurjs/kit";
 
 const result = matchRoute("/blog/hello-world", routes);
 // { route: PageRoute, params: { slug: "hello-world" } }
@@ -127,7 +127,7 @@ const result = matchRoute("/blog/hello-world", routes);
 ### `matchApiRoute(pathname, routes)`
 
 ```ts
-import { matchApiRoute } from "@deijose/nix-js-kit";
+import { matchApiRoute } from "@elurjs/kit";
 
 const result = matchApiRoute("/api/posts/123", apiRoutes);
 // { route: ApiRoute, params: { id: "123" } }

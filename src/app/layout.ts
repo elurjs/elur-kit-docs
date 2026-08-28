@@ -1,7 +1,7 @@
-import { html } from "@deijose/nix-js";
-import { raw } from "@deijose/nix-js-kit/content";
-import type { LayoutProps } from "@deijose/nix-js-kit";
-import { island } from "@deijose/nix-js-kit";
+import { html } from "@elurjs/core";
+import { raw } from "@elurjs/kit/content";
+import type { LayoutProps } from "@elurjs/kit";
+import { island } from "@elurjs/kit";
 import { getDocsNav, type NavSection } from "./lib/docs-nav";
 import MobileDrawer from "../islands/MobileDrawer.ts";
 import Search from "../islands/Search.ts";
@@ -40,10 +40,10 @@ export default function DocsLayout({
                     ${island("MobileDrawer", MobileDrawer, {}, "load")}
                     <a href="/" class="topbar-brand">
                     <picture>
-                        <source srcset="/nix-js-logo-112.webp" type="image/webp" />
-                        <img src="/nix-js-logo-112.png" alt="Nix.js Kit" width="28" height="19" style="width:28px;height:19px;object-fit:contain" />
+                        <source srcset="/elur-logo-112.webp" type="image/webp" />
+                        <img src="/elur-logo-112.png" alt="Elur Kit" width="28" height="19" style="width:28px;height:19px;object-fit:contain" />
                     </picture>
-                    <span>Nix<em>.</em>js Kit</span></a><span class="topbar-version">v2.1.1</span>
+                    <span>Elur<em>.</em>js Kit</span></a><span class="topbar-version">v2.1.1</span>
                 </div>
 
                 <div class="topbar-breadcrumb">
@@ -55,7 +55,7 @@ export default function DocsLayout({
                     ${island("ThemeToggle", ThemeToggle, {}, "load")}
                     <a
                         class="topbar-link"
-                        href="https://github.com/DeijoseDevelop/nix-js-kit"
+                        href="https://github.com/elurjs/elur-kit"
                         target="_blank"
                         rel="noopener"
                     >
@@ -125,7 +125,7 @@ export default function DocsLayout({
 
                         <a
                             class="edit-link"
-                            href=${`https://github.com/DeijoseDevelop/nix-js-kit/edit/main/nix-js-kit-docs/src/content/docs/${d.currentSlug}.md`}
+                            href=${`https://github.com/elurjs/elur-kit/edit/main/elur-kit-docs/src/content/docs/${d.currentSlug}.md`}
                             target="_blank"
                             rel="noopener"
                         >
@@ -164,7 +164,7 @@ export default function DocsLayout({
             <!-- Theme init script (no-flash) -->
             <script>
                 (function () {
-        const stored = localStorage.getItem("nix-js-kit-docs-theme");
+        const stored = localStorage.getItem("elur-kit-docs-theme");
         if (stored) {
           document.documentElement.setAttribute("data-theme", stored);
         }

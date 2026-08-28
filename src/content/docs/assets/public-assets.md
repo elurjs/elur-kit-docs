@@ -22,15 +22,15 @@ public/
 └── robots.txt
 ```
 
-`nix-js-kit build` copies every file into `dist/` unchanged — no hashing, no processing. Refer to them with root-absolute paths:
+`elur-kit build` copies every file into `dist/` unchanged — no hashing, no processing. Refer to them with root-absolute paths:
 
 ```ts
-import { html } from "@deijose/nix-js";
+import { html } from "@elurjs/core";
 
 html`<img src="/images/og-image.png" alt="Social preview" />`;
 ```
 
-The same is true for the dev server (`nix-js-kit dev`), preview, and every adapter: `public/` is served from `/`.
+The same is true for the dev server (`elur-kit dev`), preview, and every adapter: `public/` is served from `/`.
 
 :::note
 Keep images that need optimization out of `public/` — use the [image() helper](/docs/assets/images) for automatic resizing and WebP/AVIF conversion at build time.
@@ -78,7 +78,7 @@ If a script needs to reference a `public/` file (e.g. a build script reading an 
 ```ts
 // scripts/anything.ts
 import { join } from "node:path";
-const logo = join(process.cwd(), "public", "nix-js-logo.png");
+const logo = join(process.cwd(), "public", "elur-logo.png");
 ```
 
 ## Common use cases
@@ -95,4 +95,4 @@ const logo = join(process.cwd(), "public", "nix-js-logo.png");
 ## Availability
 
 - `publicDir` is a `BuildConfig` option and is also required for build-time image processing (sharp writes variants into the same directory tree in `dist/`)
-- The `public/` directory convention applies to `nix-js-kit dev`, `preview`, `start`, and all four deployment adapters
+- The `public/` directory convention applies to `elur-kit dev`, `preview`, `start`, and all four deployment adapters

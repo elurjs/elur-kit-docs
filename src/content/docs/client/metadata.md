@@ -15,7 +15,7 @@ Export a `generateMetadata` function from `page.ts`:
 
 ```ts
 // src/app/blog/[slug]/page.ts
-import type { PageMetadata } from "@deijose/nix-js-kit";
+import type { PageMetadata } from "@elurjs/kit";
 
 export const generateMetadata = async ({ params, data }): Promise<PageMetadata> => {
   return {
@@ -122,7 +122,7 @@ interface MetadataContext extends LoadContext {
 `buildHeadTags()` generates the HTML for all head tags:
 
 ```ts
-import { buildHeadTags } from "@deijose/nix-js-kit";
+import { buildHeadTags } from "@elurjs/kit";
 
 const tags = buildHeadTags({
   title: "About",
@@ -134,17 +134,17 @@ const tags = buildHeadTags({
 
 ## SPA head merge
 
-All generated head tags are marked with `data-nix-js-head`:
+All generated head tags are marked with `data-elur-head`:
 
 ```html
-<title data-nix-js-head>About</title>
-<meta name="description" data-nix-js-head content="About us" />
-<meta property="og:title" data-nix-js-head content="About" />
+<title data-elur-head>About</title>
+<meta name="description" data-elur-head content="About us" />
+<meta property="og:title" data-elur-head content="About" />
 ```
 
 On SPA navigation, the client router:
 
-1. Removes all `data-nix-js-head` tags from `<head>`
+1. Removes all `data-elur-head` tags from `<head>`
 2. Inserts the new page's head tags
 3. Updates `document.title`
 

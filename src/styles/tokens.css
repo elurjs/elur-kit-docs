@@ -1,5 +1,5 @@
 /* ============================================================================
-   Design tokens — Nix.js Kit Docs
+   Design tokens — Elur Kit Docs
    Dark-first with a refined light theme. Inspired by Astro Starlight,
    Vite docs, and Linear's design language.
    ============================================================================ */
@@ -22,7 +22,7 @@
 }
 
 :root {
-  /* ── Brand (Nix.js official colors) ── */
+  /* ── Brand (Elur official colors) ── */
   --brand: #3432c8;
   --brand-2: #256fe1;
   --brand-3: #2bc7f0;

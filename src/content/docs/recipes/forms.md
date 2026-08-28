@@ -10,13 +10,13 @@ order: 2
 This recipe builds a contact form that works **with or without JavaScript**:
 
 - No JS: a plain HTML form posts to the actions endpoint, the server redirects back, and the error appears via `props.form`
-- With JS: the same action runs via `nixJsAction` in a small island with pending/error state
+- With JS: the same action runs via `elurJsAction` in a small island with pending/error state
 
 ## 1. The action
 
 ```ts
 // src/app/contact/page.action.ts
-import { fail, redirect } from "@deijose/nix-js-kit";
+import { fail, redirect } from "@elurjs/kit";
 
 export async function submitContact(input: {
   name: string;
@@ -46,8 +46,8 @@ export async function submitContact(input: {
 
 ```ts
 // src/app/contact/page.ts
-import { html } from "@deijose/nix-js";
-import type { PageProps } from "@deijose/nix-js-kit";
+import { html } from "@elurjs/core";
+import type { PageProps } from "@elurjs/kit";
 
 interface FormError {
   errors?: Record<string, string>;
@@ -55,7 +55,7 @@ interface FormError {
 }
 
 export default function ContactPage({ form }: PageProps) {
-  const state = form?.__nix_js_action_error === true ? (form.data as FormError) : undefined;
+  const state = form?.__elur_js_action_error === true ? (form.data as FormError) : undefined;
   const v = state?.values ?? {};
 
   return html`
@@ -69,9 +69,9 @@ export default function ContactPage({ form }: PageProps) {
         </ul>`
       : null}
 
-    <form action="/__nix-js/actions" method="POST" novalidate>
-      <input type="hidden" name="__nix_js_action_name" value="submitContact" />
-      <input type="hidden" name="__nix_js_action_page" value="/contact" />
+    <form action="/__elur/actions" method="POST" novalidate>
+      <input type="hidden" name="__elur_js_action_name" value="submitContact" />
+      <input type="hidden" name="__elur_js_action_page" value="/contact" />
 
       <label>
         Name
@@ -92,7 +92,7 @@ export default function ContactPage({ form }: PageProps) {
 }
 ```
 
-With JS disabled, submitting posts the hidden fields to `/__nix-js/actions`. On success the server 303-redirects to `/contact/thanks`; on failure it redirects back with the error cookie, which `renderPage` turns into `props.form`.
+With JS disabled, submitting posts the hidden fields to `/__elur/actions`. On success the server 303-redirects to `/contact/thanks`; on failure it redirects back with the error cookie, which `renderPage` turns into `props.form`.
 
 ## 3. The reactive version (with JS)
 
@@ -100,16 +100,16 @@ The same page upgraded with a tiny island:
 
 ```ts
 // src/islands/ContactForm.ts
-import { html, signal } from "@deijose/nix-js";
-import { nixJsAction } from "@deijose/nix-js-kit/action";
-import { RedirectResponse } from "@deijose/nix-js-kit";
+import { html, signal } from "@elurjs/core";
+import { elurJsAction } from "@elurjs/kit/action";
+import { RedirectResponse } from "@elurjs/kit";
 
 interface ErrorData {
   errors?: Record<string, string>;
 }
 
 function ContactForm({ initial }: { initial: { name: string; email: string } }) {
-  const form = nixJsAction("submitContact", { page: "/contact" });
+  const form = elurJsAction("submitContact", { page: "/contact" });
   const name = signal(initial.name);
   const email = signal(initial.email);
   const message = signal("");
@@ -172,9 +172,9 @@ Render it from the page with the island helper:
 
 ```ts
 // src/app/contact/page.ts
-import { html } from "@deijose/nix-js";
-import type { PageProps } from "@deijose/nix-js-kit";
-import { island } from "@deijose/nix-js-kit";
+import { html } from "@elurjs/core";
+import type { PageProps } from "@elurjs/kit";
+import { island } from "@elurjs/kit";
 import ContactForm from "../islands/ContactForm";
 
 export default function ContactPage({ form }: PageProps) {
@@ -185,13 +185,13 @@ export default function ContactPage({ form }: PageProps) {
 }
 ```
 
-The `nixJsAction` handle exposes `pending`, `error`, and `data` signals, so the UI updates reactively with no page reload and no manual DOM manipulation.
+The `elurJsAction` handle exposes `pending`, `error`, and `data` signals, so the UI updates reactively with no page reload and no manual DOM manipulation.
 
 ## 4. The success page
 
 ```ts
 // src/app/contact/thanks/page.ts
-import { html } from "@deijose/nix-js";
+import { html } from "@elurjs/core";
 
 export default function ThanksPage() {
   return html`

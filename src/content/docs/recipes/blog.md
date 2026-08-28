@@ -13,7 +13,7 @@ This recipe builds a complete blog: Markdown posts from the content layer, a lis
 
 ```ts
 // src/content/config.ts
-import { defineCollection } from "@deijose/nix-js-kit/content";
+import { defineCollection } from "@elurjs/kit/content";
 import { z } from "zod";
 
 export const collections = {
@@ -33,13 +33,13 @@ export const collections = {
 
 ```markdown
 ---
-title: Hello, Nix.js Kit
+title: Hello, Elur Kit
 description: Why I built a blog with zero client JS
 date: 2026-08-10
-tags: [nix-js, tutorial]
+tags: [elur, tutorial]
 ---
 
-# Hello, Nix.js Kit
+# Hello, Elur Kit
 
 This post is served as static HTML. The content layer parses the frontmatter,
 validates it against the zod schema, and renders the Markdown with `marked`.
@@ -49,8 +49,8 @@ validates it against the zod schema, and renders the Markdown with `marked`.
 
 ```ts
 // src/app/blog/page.data.ts
-import type { PageDataLoad } from "@deijose/nix-js-kit";
-import { getCollection } from "@deijose/nix-js-kit/content";
+import type { PageDataLoad } from "@elurjs/kit";
+import { getCollection } from "@elurjs/kit/content";
 
 export const load: PageDataLoad = async () => {
   const posts = (await getCollection("blog")).filter((p) => p.data.published);
@@ -67,8 +67,8 @@ export const load: PageDataLoad = async () => {
 
 ```ts
 // src/app/blog/page.ts
-import { html } from "@deijose/nix-js";
-import type { PageProps } from "@deijose/nix-js-kit";
+import { html } from "@elurjs/core";
+import type { PageProps } from "@elurjs/kit";
 import { load } from "./page.data";
 
 export default function BlogIndex({ data }: PageProps<typeof load>) {
@@ -90,8 +90,8 @@ export default function BlogIndex({ data }: PageProps<typeof load>) {
 
 ```ts
 // src/app/blog/[slug]/page.data.ts
-import type { PageDataLoad, GenerateStaticParams } from "@deijose/nix-js-kit";
-import { getCollection, renderEntryHTML } from "@deijose/nix-js-kit/content";
+import type { PageDataLoad, GenerateStaticParams } from "@elurjs/kit";
+import { getCollection, renderEntryHTML } from "@elurjs/kit/content";
 
 export const generateStaticParams = async () => {
   const posts = await getCollection("blog");
@@ -122,8 +122,8 @@ export const revalidate = 300;
 
 ```ts
 // src/app/blog/[slug]/page.ts
-import { html, raw } from "@deijose/nix-js";
-import type { PageProps } from "@deijose/nix-js-kit";
+import { html, raw } from "@elurjs/core";
+import type { PageProps } from "@elurjs/kit";
 import { load } from "./page.data";
 
 export default function BlogPost({ data }: PageProps<typeof load>) {
@@ -144,7 +144,7 @@ export default function BlogPost({ data }: PageProps<typeof load>) {
 
 ```ts
 // src/app/blog/[slug]/page.ts (add)
-import type { GenerateMetadata } from "@deijose/nix-js-kit";
+import type { GenerateMetadata } from "@elurjs/kit";
 
 export const generateMetadata: GenerateMetadata = ({ data }) => ({
   title: `${data.title} — My Blog`,
@@ -155,7 +155,7 @@ export const generateMetadata: GenerateMetadata = ({ data }) => ({
 
 ```ts
 // src/app/blog/[slug]/page.data.ts (add to the returned object)
-import { jsonLd } from "@deijose/nix-js-kit/seo";
+import { jsonLd } from "@elurjs/kit/seo";
 
 // inside load():
 headScripts: [
@@ -188,8 +188,8 @@ Generate the sitemap after the build (see [SEO & Sitemaps](/docs/client/seo)):
 
 ```ts
 // scripts/gen-sitemap.ts
-import { generateSitemap } from "@deijose/nix-js-kit/seo";
-import { getCollection } from "@deijose/nix-js-kit/content";
+import { generateSitemap } from "@elurjs/kit/seo";
+import { getCollection } from "@elurjs/kit/content";
 
 const posts = await getCollection("blog");
 await generateSitemap({

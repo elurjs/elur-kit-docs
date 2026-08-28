@@ -7,14 +7,14 @@ order: 5
 
 # SSR API
 
-Beyond the CLI and the Vite plugin, the kit exposes its rendering pipeline as functions. These power `nix-js-kit start`, the deployment adapters, and the `/__nix-js/render` endpoint — and you can call them yourself for custom servers, edge handlers, or build tooling.
+Beyond the CLI and the Vite plugin, the kit exposes its rendering pipeline as functions. These power `elur-kit start`, the deployment adapters, and the `/__elur/render` endpoint — and you can call them yourself for custom servers, edge handlers, or build tooling.
 
 ## `renderPage` — render one route to HTML
 
 The core renderer: loads the page module and its data, wraps it in layouts, and returns a full HTML document.
 
 ```ts
-import { renderPage, scanRoutes } from "@deijose/nix-js-kit";
+import { renderPage, scanRoutes } from "@elurjs/kit";
 
 const routes = await scanRoutes("src/app");
 
@@ -22,7 +22,7 @@ const { html, head, resolvedTitle } = await renderPage({
   route: routes.pages[0],
   params: {},
   searchParams: new URLSearchParams(),
-  config: { lang: "en", clientEntry: "/_nix-js/entry-client.js" },
+  config: { lang: "en", clientEntry: "/_elur/entry-client.js" },
   request: new Request("https://example.com/about"),
 });
 ```
@@ -43,16 +43,16 @@ const { html, head, resolvedTitle } = await renderPage({
 
 ## `renderPageBody` — render only the body
 
-Used by the `/__nix-js/render` endpoint for SPA navigation: renders the page and returns just the `#app` inner HTML plus head tags.
+Used by the `/__elur/render` endpoint for SPA navigation: renders the page and returns just the `#app` inner HTML plus head tags.
 
 ```ts
-import { renderPageBody, scanRoutes } from "@deijose/nix-js-kit";
+import { renderPageBody, scanRoutes } from "@elurjs/kit";
 
 const result = await renderPageBody({
   routes: await scanRoutes("src/app"),
   pathname: "/blog/hello-world",
   searchParams: new URLSearchParams(),
-  config: { lang: "en", clientEntry: "/_nix-js/entry-client.js" },
+  config: { lang: "en", clientEntry: "/_elur/entry-client.js" },
 });
 
 // { body, title, head?, clearActionErrorCookie?, fullHtml? }
@@ -65,7 +65,7 @@ Throws `RouteNotFoundError` when `pathname` matches no route — catch it to ret
 Renders the `loading.ts` shell and embeds the client script that fetches the real content:
 
 ```ts
-import { renderStreamingPage, scanRoutes } from "@deijose/nix-js-kit";
+import { renderStreamingPage, scanRoutes } from "@elurjs/kit";
 
 const routes = await scanRoutes("src/app");
 const route = routes.pages.find((r) => r.path === "/blog/:slug")!;
@@ -74,7 +74,7 @@ const { html } = await renderStreamingPage({
   route,
   params: { slug: "hello-world" },
   searchParams: new URLSearchParams(),
-  config: { lang: "en", clientEntry: "/_nix-js/entry-client.js" },
+  config: { lang: "en", clientEntry: "/_elur/entry-client.js" },
 });
 ```
 
@@ -85,13 +85,13 @@ Requires `route.loadingPath` — a `loading.ts` file in the route segment. See [
 Renders the custom error page for a status:
 
 ```ts
-import { renderErrorPage, scanRoutes } from "@deijose/nix-js-kit";
+import { renderErrorPage, scanRoutes } from "@elurjs/kit";
 
 const routes = await scanRoutes("src/app");
 const result = await renderErrorPage({
   routes,
   status: 404,
-  config: { lang: "en", clientEntry: "/_nix-js/entry-client.js" },
+  config: { lang: "en", clientEntry: "/_elur/entry-client.js" },
 });
 
 if (result) {
@@ -101,16 +101,16 @@ if (result) {
 
 ## `renderToString` — render a template directly
 
-Renders an arbitrary Nix template to HTML in Node **without any DOM globals** (used internally by `renderPage`):
+Renders an arbitrary Elur template to HTML in Node **without any DOM globals** (used internally by `renderPage`):
 
 ```ts
-import { html } from "@deijose/nix-js";
-import { renderToString } from "@deijose/nix-js-kit";
+import { html } from "@elurjs/core";
+import { renderToString } from "@elurjs/kit";
 
 const htmlOut = renderToString(() => html`<h1>Hello</h1>`);
 ```
 
-`renderToString` must receive a **factory function** (not a template literal) so the template evaluates inside the SSR scope. Since v2.0.0, SSR is DOM-free — the core `@deijose/nix-js/server` renderer produces HTML directly from template descriptors without mounting to a virtual DOM. Hydration markers (`<!--nix-N-->`, `data-nix-e-*`) are emitted by default so the client can adopt the existing DOM.
+`renderToString` must receive a **factory function** (not a template literal) so the template evaluates inside the SSR scope. Since v2.0.0, SSR is DOM-free — the core `@elurjs/core/server` renderer produces HTML directly from template descriptors without mounting to a virtual DOM. Hydration markers (`<!--elur-N-->`, `data-elur-e-*`) are emitted by default so the client can adopt the existing DOM.
 
 ## Custom server example
 
@@ -118,10 +118,10 @@ Combining these pieces with `matchRoute` gives a minimal SSR server:
 
 ```ts
 import { createServer } from "node:http";
-import { scanRoutes, matchRoute, renderPage, renderErrorPage } from "@deijose/nix-js-kit";
+import { scanRoutes, matchRoute, renderPage, renderErrorPage } from "@elurjs/kit";
 
 const routes = await scanRoutes("src/app");
-const config = { lang: "en", clientEntry: "/_nix-js/entry-client.js" };
+const config = { lang: "en", clientEntry: "/_elur/entry-client.js" };
 
 createServer(async (req, res) => {
   const pathname = new URL(req.url ?? "/", "http://localhost").pathname;
@@ -151,7 +151,7 @@ For production, prefer [`createSsrServer`](/docs/server/ssr-server) or the deplo
 
 ## Availability
 
-- `renderPage`, `renderPageBody`, `renderStreamingPage`, `renderErrorPage`, `renderToString` — `@deijose/nix-js-kit` (main entry)
+- `renderPage`, `renderPageBody`, `renderStreamingPage`, `renderErrorPage`, `renderToString` — `@elurjs/kit` (main entry)
 - `matchRoute`, `matchApiRoute` — main entry
-- `createWebHandler`, `RequestContext` — `@deijose/nix-js-kit/runtime` (see [Unified Web Handler](/docs/server/handler))
-- The `/__nix-js/render` endpoint and all adapters use these same functions, so behavior is identical everywhere
+- `createWebHandler`, `RequestContext` — `@elurjs/kit/runtime` (see [Unified Web Handler](/docs/server/handler))
+- The `/__elur/render` endpoint and all adapters use these same functions, so behavior is identical everywhere

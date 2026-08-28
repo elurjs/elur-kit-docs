@@ -1,6 +1,6 @@
-# Nix.js Kit Docs
+# Elur Kit Docs
 
-Official documentation site for [@deijose/nix-js-kit](https://github.com/DeijoseDevelop/nix-js-kit) — a full-stack meta-framework built on [Nix.js](https://github.com/DeijoseDevelop/nix-js-microframework).
+Official documentation site for [@elurjs/kit](https://github.com/elurjs/elur-kit) — a full-stack meta-framework built on [Elur](https://github.com/elurjs/elur).
 
 ## Overview
 
@@ -18,8 +18,8 @@ This documentation site is **built with the kit itself**, dogfooding every featu
 
 ## Tech Stack
 
-- [Nix.js](https://github.com/DeijoseDevelop/nix-js-microframework) — reactive UI primitives (signals, no virtual DOM)
-- [Nix.js Kit](https://github.com/DeijoseDevelop/nix-js-kit) — meta-framework (routing, SSG, islands, content)
+- [Elur](https://github.com/elurjs/elur) — reactive UI primitives (signals, no virtual DOM)
+- [Elur Kit](https://github.com/elurjs/elur-kit) — meta-framework (routing, SSG, islands, content)
 - [Shiki](https://shiki.style) — syntax highlighting
 - [Marked](https://marked.js.org) — Markdown parser
 - [Bun](https://bun.sh) — package manager and runtime
@@ -43,7 +43,7 @@ bun run preview
 ## Project Structure
 
 ```
-nix-js-kit-docs/
+elur-kit-docs/
 ├── public/                 # Static assets (logo, favicons, search index)
 ├── scripts/
 │   ├── gen-search-index.ts # Generate search-index.json from content

@@ -12,7 +12,7 @@ The `image()` helper generates responsive `<img>` tags with `srcset`, `sizes`, l
 ## Basic usage
 
 ```ts
-import { image } from "@deijose/nix-js-kit";
+import { image } from "@elurjs/kit";
 
 export default function HeroPage() {
   return html`
@@ -114,7 +114,7 @@ When `sharp` is available, `build()` automatically:
 4. Writes optimized files to the output directory
 
 ```ts
-import { isSharpAvailable } from "@deijose/nix-js-kit";
+import { isSharpAvailable } from "@elurjs/kit";
 
 if (isSharpAvailable()) {
   console.log("sharp is installed — images will be optimized");
@@ -126,7 +126,7 @@ if (isSharpAvailable()) {
 ## Build integration
 
 ```ts
-import { build } from "@deijose/nix-js-kit";
+import { build } from "@elurjs/kit";
 
 const result = await build({
   appDir: "./src/app",
@@ -140,7 +140,7 @@ console.log(`Processed ${result.imagesProcessed} images`);
 ## Programmatic pipeline
 
 ```ts
-import { processImages, consumeImageRegistry } from "@deijose/nix-js-kit";
+import { processImages, consumeImageRegistry } from "@elurjs/kit";
 
 const registry = consumeImageRegistry();
 const processed = await processImages({
@@ -156,7 +156,7 @@ const processed = await processImages({
 Since v2.0.2, you can process a single image programmatically without going through the build registry:
 
 ```ts
-import { getImage } from "@deijose/nix-js-kit/image";
+import { getImage } from "@elurjs/kit/image";
 
 const result = await getImage({
   src: "/images/hero.jpg",
@@ -175,7 +175,7 @@ const result = await getImage({
 `createImageService()` gives you a stateful image service with declared capabilities, useful for runtime transforms on serverless/edge hosts:
 
 ```ts
-import { createImageService } from "@deijose/nix-js-kit/image";
+import { createImageService } from "@elurjs/kit/image";
 
 const service = createImageService({
   publicDir: "./public",
@@ -203,7 +203,7 @@ import {
   buildPictureMarkup,
   validateManifestUrls,
   processImageBatch,
-} from "@deijose/nix-js-kit/image";
+} from "@elurjs/kit/image";
 
 // Read a previously written manifest
 const manifest = await readManifest("./dist/images/manifest.json");
@@ -230,7 +230,7 @@ The image pipeline was hardened with several guarantees:
 - **`strict` mode** — when enabled, missing sources or failed transforms **fail the build** instead of silently emitting partial output.
 
 ```ts
-import { processImages } from "@deijose/nix-js-kit";
+import { processImages } from "@elurjs/kit";
 
 await processImages({
   registry,
@@ -247,5 +247,5 @@ await processImages({
 ## Subpath export
 
 ```ts
-import { image } from "@deijose/nix-js-kit/image";
+import { image } from "@elurjs/kit/image";
 ```

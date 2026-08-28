@@ -13,7 +13,7 @@ Create custom error pages for 404 (not found) and 500 (server error) responses.
 
 ```ts
 // src/app/404.page.ts
-import { html } from "@deijose/nix-js";
+import { html } from "@elurjs/core";
 
 export default function NotFoundPage() {
   return html`
@@ -30,7 +30,7 @@ export default function NotFoundPage() {
 
 ```ts
 // src/app/500.page.ts
-import { html } from "@deijose/nix-js";
+import { html } from "@elurjs/core";
 
 export default function ErrorPage() {
   return html`
@@ -59,7 +59,7 @@ Error pages can have their own data loaders:
 
 ```ts
 // src/app/404.page.data.ts
-import type { PageDataLoad } from "@deijose/nix-js-kit";
+import type { PageDataLoad } from "@elurjs/kit";
 
 export const load: PageDataLoad = async () => {
   return { popularLinks: ["/", "/blog", "/docs"] };
@@ -68,8 +68,8 @@ export const load: PageDataLoad = async () => {
 
 ```ts
 // src/app/404.page.ts
-import { html } from "@deijose/nix-js";
-import type { PageProps } from "@deijose/nix-js-kit";
+import { html } from "@elurjs/core";
+import type { PageProps } from "@elurjs/kit";
 import { load } from "./404.page.data.ts";
 
 export default function NotFoundPage({ data }: PageProps<typeof load>) {
@@ -90,7 +90,7 @@ export default function NotFoundPage({ data }: PageProps<typeof load>) {
 For custom server setups, use `renderErrorPage()` programmatically:
 
 ```ts
-import { renderErrorPage } from "@deijose/nix-js-kit";
+import { renderErrorPage } from "@elurjs/kit";
 
 const html = await renderErrorPage({
   status: 404,

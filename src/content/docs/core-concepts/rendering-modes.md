@@ -7,14 +7,14 @@ order: 4
 
 # Rendering Modes
 
-Nix.js Kit supports four rendering modes. You can mix them in the same app — each route can use a different mode.
+Elur Kit supports four rendering modes. You can mix them in the same app — each route can use a different mode.
 
 ## SSG (Static Site Generation)
 
 **When:** Build time
 
 ```bash
-nix-js-kit build
+elur-kit build
 ```
 
 The kit scans `src/app/`, runs loaders, composes layout chains, and writes static HTML to `dist/`.
@@ -33,7 +33,7 @@ SSG is the default and recommended mode for most pages. Use SSR or ISR only for 
 **When:** On every request
 
 ```bash
-nix-js-kit start
+elur-kit start
 ```
 
 The SSR server matches the request URL against scanned routes, runs loaders with `params`, `searchParams`, and `request`, then renders the page.
@@ -44,8 +44,8 @@ The SSR server matches the request URL against scanned routes, runs loaders with
 - Combine with ISR for caching
 
 ```bash
-nix-js-kit build          # build the client bundle
-nix-js-kit start          # SSR server on http://127.0.0.1:3000
+elur-kit build          # build the client bundle
+elur-kit start          # SSR server on http://127.0.0.1:3000
 ```
 
 ## ISR (Incremental Static Regeneration)
@@ -53,7 +53,7 @@ nix-js-kit start          # SSR server on http://127.0.0.1:3000
 **When:** Build time + background revalidation
 
 ```bash
-nix-js-kit start --cache-dir .nix-js/cache --default-revalidate 60
+elur-kit start --cache-dir .elur/cache --default-revalidate 60
 ```
 
 ISR combines SSG speed with SSR freshness:
@@ -78,19 +78,19 @@ Create a `loading.ts` file in a route to enable streaming:
 
 ```ts
 // src/app/blog/[slug]/loading.ts
-import { html } from "@deijose/nix-js";
+import { html } from "@elurjs/core";
 
 export default function BlogLoading() {
   return html`<div class="skeleton">Loading post...</div>`;
 }
 ```
 
-The server renders the loading shell immediately and the client fetches the real content from `/__nix-js/render`.
+The server renders the loading shell immediately and the client fetches the real content from `/__elur/render`.
 
 - Fast initial paint (loading shell)
 - Real content loads asynchronously
 - Works with the SPA router
-- ISR caches the `/__nix-js/render` endpoint too
+- ISR caches the `/__elur/render` endpoint too
 
 :::note
 Streaming is enabled by default when a `loading.ts` file exists. You can disable it with `streaming: false` in `createSsrServer`.
@@ -115,7 +115,7 @@ You can mix modes in the same app:
 - `/blog/[slug]` with `loading.ts` → Streaming + ISR
 
 The kit automatically detects which mode to use based on:
-- Whether `nix-js-kit build` or `nix-js-kit start` is running
+- Whether `elur-kit build` or `elur-kit start` is running
 - Whether `revalidate` is exported
 - Whether `loading.ts` exists
 - Whether `generateStaticParams` is exported for dynamic routes
@@ -126,10 +126,10 @@ ISR uses a cache adapter to store rendered HTML. The kit ships with three adapte
 
 ### Filesystem (default)
 
-Used by `nix-js-kit start` when `--cache-dir` is set:
+Used by `elur-kit start` when `--cache-dir` is set:
 
 ```bash
-nix-js-kit start --cache-dir .nix-js/cache --default-revalidate 60
+elur-kit start --cache-dir .elur/cache --default-revalidate 60
 ```
 
 ### Redis / Upstash
@@ -137,15 +137,15 @@ nix-js-kit start --cache-dir .nix-js/cache --default-revalidate 60
 For multi-instance deployments (multiple server processes or edge nodes sharing the same cache):
 
 ```ts
-import { createRedisCacheAdapter } from "@deijose/nix-js-kit/cache";
+import { createRedisCacheAdapter } from "@elurjs/kit/cache";
 import { createClient } from "redis";
 
 const client = createClient({ url: process.env.REDIS_URL });
 await client.connect();
 
 export const cacheAdapter = createRedisCacheAdapter(client, {
-  keyPrefix: "nix-js:",     // optional key namespace
-  tagPrefix: "nix-js-tag:", // tag set namespace for invalidation
+  keyPrefix: "elur:",     // optional key namespace
+  tagPrefix: "elur-tag:", // tag set namespace for invalidation
 });
 ```
 
@@ -156,11 +156,11 @@ Works with Upstash Redis REST by passing a compatible client.
 For Cloudflare Workers/Pages deployments:
 
 ```ts
-import { createCloudflareKVCacheAdapter } from "@deijose/nix-js-kit/cache";
+import { createCloudflareKVCacheAdapter } from "@elurjs/kit/cache";
 
 export const cacheAdapter = createCloudflareKVCacheAdapter({
-  namespace: env.NIX_JS_CACHE, // KV binding
-  keyPrefix: "nix-js:",
+  namespace: env.ELUR_JS_CACHE, // KV binding
+  keyPrefix: "elur:",
 });
 ```
 
@@ -169,7 +169,7 @@ export const cacheAdapter = createCloudflareKVCacheAdapter({
 All adapters support tag-based cache invalidation:
 
 ```ts
-import { invalidateTags } from "@deijose/nix-js-kit/cache";
+import { invalidateTags } from "@elurjs/kit/cache";
 
 // Invalidate all cache entries tagged "posts"
 await invalidateTags(["posts"]);

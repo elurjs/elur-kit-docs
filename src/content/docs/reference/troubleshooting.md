@@ -41,7 +41,7 @@ export const generateStaticParams = async () => {
 A content collection entry does not match its zod schema. The message lists each failing `path: message`:
 
 ```text
-[nix-js-kit] Schema validation failed for "src/content/blog/hello.md":
+[elur-kit] Schema validation failed for "src/content/blog/hello.md":
 - title: Required
 - date: Expected date, received string
 ```
@@ -75,7 +75,7 @@ Without `zod`, validation is skipped silently; without `sharp`, `image()` srcset
 ISR requires a cache directory and a TTL:
 
 ```bash
-nix-js-kit start --cache-dir .nix-js/cache --default-revalidate 300
+elur-kit start --cache-dir .elur/cache --default-revalidate 300
 ```
 
 Or per page, export `revalidate` from `page.data.ts`:
@@ -88,19 +88,19 @@ export const revalidate = 60; // seconds
 
 ### "Hydration marker mismatch: Template has no hydration descriptor"
 
-The SSR output is missing hydration markers (`<!--nix-N-->`, `data-nix-e-*`). This happens when:
+The SSR output is missing hydration markers (`<!--elur-N-->`, `data-elur-e-*`). This happens when:
 
-- You're using an old version of `@deijose/nix-js` (pre-3.0) that doesn't emit markers.
+- You're using an old version of `@elurjs/core` (pre-3.0) that doesn't emit markers.
 - A custom renderer bypasses `renderToString` from the kit.
 
-Fix: ensure `@deijose/nix-js@^3` and use the kit's `renderToString` which passes `markers: "hydration"` by default.
+Fix: ensure `@elurjs/core@^3` and use the kit's `renderToString` which passes `markers: "hydration"` by default.
 
 ### "e._render is not a function" (island hydration)
 
 The island registry passed a lazy loader function directly to `hydrateTemplate` instead of awaiting it. This was fixed in v2.0.1 — the registry now uses the discriminated `{ load }` form via `lazyIsland()`. If you have a custom entry, use `lazyIsland()`:
 
 ```ts
-import { lazyIsland } from "@deijose/nix-js-kit/island";
+import { lazyIsland } from "@elurjs/kit/island";
 const Counter = lazyIsland(() => import("./Counter").then((m) => m.default));
 hydrateIslands({ Counter });
 ```
@@ -122,14 +122,14 @@ island("Carousel", Carousel, {}, "only")
 island("Chart", Chart, { data }, "visible", { ssr: false })
 
 // Guard environment reads only (keeps SSR fallback HTML)
-import { isSSR } from "@deijose/nix-js-kit";
+import { isSSR } from "@elurjs/kit";
 const prefersDark = isSSR() ? false : window.matchMedia("(prefers-color-scheme: dark)").matches;
 ```
 
 :::warning
 `isSSR()` does **not** work for `document.querySelectorAll(".slide")` of
 the component's own children — the DOM is not inserted when the function
-body runs. For DOM queries of own children, use `NixComponent.onMount()`
+body runs. For DOM queries of own children, use `ElurComponent.onMount()`
 and `ref`, or `directive: "only"`.
 :::
 
@@ -140,8 +140,8 @@ and suggest the three fixes above.
 ### Island never hydrates
 
 - The island name passed to `island("Name", ...)` must match the filename (e.g. `src/islands/Counter.ts` → `"Counter"`)
-- The generated entry must include it — regenerate with `nix-js-kit build` or the Vite plugin
-- The island is outside the DOM after client-side navigation — islands re-hydrate on `nix-js:rendered`; check the console for `No island registered for "..."`
+- The generated entry must include it — regenerate with `elur-kit build` or the Vite plugin
+- The island is outside the DOM after client-side navigation — islands re-hydrate on `elur:rendered`; check the console for `No island registered for "..."`
 - **`directive: "only"` on v2.4.3** — the hydrator only handled `"load"`,
   `"idle"`, and `"visible"`. Markers with `data-directive="only"` were
   silently skipped. Upgrade to v2.4.4+, or use
@@ -152,23 +152,23 @@ and suggest the three fixes above.
 
 The router only intercepts links matching `isInternalLink`: same hostname, empty `target`, no `download`, no `data-no-router`. Check for any of these, or a modifier key (Ctrl/Cmd/Shift/Alt).
 
-### Lots of `__nix-js/render` 404s in the console
+### Lots of `__elur/render` 404s in the console
 
-You are serving an old static build. Rebuild with `nix-js-kit build` — static output now emits `<meta name="nix-js:render-endpoint" content="off">`, so the router never probes the endpoint.
+You are serving an old static build. Rebuild with `elur-kit build` — static output now emits `<meta name="elur:render-endpoint" content="off">`, so the router never probes the endpoint.
 
 ### Island chunks 404 under `/assets/...`
 
-Vite generated chunk URLs like `/assets/Counter.js` instead of `/_nix-js/assets/Counter.js`. This was fixed in v2.0.1 — the client bundle now uses `base: "/_nix-js/"`. If you see this, upgrade to `@deijose/nix-js-kit@^2.1.1`.
+Vite generated chunk URLs like `/assets/Counter.js` instead of `/_elur/assets/Counter.js`. This was fixed in v2.0.1 — the client bundle now uses `base: "/_elur/"`. If you see this, upgrade to `@elurjs/kit@^2.1.1`.
 
 ### `[object Object]` in rendered HTML
 
-The SSR array renderer produced `String(array)` instead of joining rendered items. This was a minifier name collision in the core build, fixed in `@deijose/nix-js@3.0.1`. Upgrade both packages:
+The SSR array renderer produced `String(array)` instead of joining rendered items. This was a minifier name collision in the core build, fixed in `@elurjs/core@3.0.1`. Upgrade both packages:
 
 ```json
 {
   "dependencies": {
-    "@deijose/nix-js": "^3.3.0",
-    "@deijose/nix-js-kit": "^2.1.1"
+    "@elurjs/core": "^3.3.0",
+    "@elurjs/kit": "^2.1.1"
   }
 }
 ```
@@ -181,30 +181,30 @@ Ensure styles are loaded from `<head>` (via `headLinks` in a loader) instead of 
 
 ### Vercel: "Build error: `_setSSR` not found"
 
-The `@deijose/nix-js` version resolved to one that removed `_setSSR`. Upgrade the kit and pin the runtime:
+The `@elurjs/core` version resolved to one that removed `_setSSR`. Upgrade the kit and pin the runtime:
 
 ```json
 {
   "dependencies": {
-    "@deijose/nix-js": "3.3.0",
-    "@deijose/nix-js-kit": "2.1.1"
+    "@elurjs/core": "3.3.0",
+    "@elurjs/kit": "2.1.1"
   }
 }
 ```
 
-### Adapter says "Run nix-js-kit build first"
+### Adapter says "Run elur-kit build first"
 
 Adapters consume the SSG output. Chain the build and adapter in your CI:
 
 ```bash
-nix-js-kit build && nix-js-kit adapter vercel
+elur-kit build && elur-kit adapter vercel
 ```
 
 ### Static host returns 404 for deep links
 
 Hosts like GitHub Pages need a catch-all fallback to `404.html`. For Vercel static, ensure `vercel.json` rewrites unknown paths to `/404.html` (or use the full Vercel adapter, which handles routing via Build Output API v3).
 
-### `nix-js-kit adapter` says "ISR requires a persistent filesystem"
+### `elur-kit adapter` says "ISR requires a persistent filesystem"
 
 The target host declares `filesystem: "ephemeral"` (serverless) or `"readonly"` (edge), but your app uses ISR (`export const revalidate = ...`). Either:
 
@@ -214,11 +214,11 @@ The target host declares `filesystem: "ephemeral"` (serverless) or `"readonly"` 
 
 See [Adapter Capabilities](/docs/deploy/capabilities).
 
-### `nix-js-kit adapter` says "image transforms require imageRuntime=true"
+### `elur-kit adapter` says "image transforms require imageRuntime=true"
 
 The target host doesn't support runtime image transforms. Either:
 
-1. Keep image processing at build time only (the default — `image()` variants are generated during `nix-js-kit build`), or
+1. Keep image processing at build time only (the default — `image()` variants are generated during `elur-kit build`), or
 2. Use the Node/Bun adapter which has `imageRuntime: true`.
 
 ## Forms and actions
@@ -233,7 +233,7 @@ Action failures are relayed through an HttpOnly cookie (15s TTL) and exposed as 
 
 ```ts
 export default function Page({ form }: PageProps) {
-  const err = form?.__nix_js_action_error === true ? form.data : undefined;
+  const err = form?.__elur_js_action_error === true ? form.data : undefined;
   return html`${err ? html`<p class="error">${err.message}</p>` : null}`;
 }
 ```

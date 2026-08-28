@@ -1,11 +1,11 @@
-import { html } from "@deijose/nix-js";
-import { raw } from "@deijose/nix-js-kit/content";
+import { html } from "@elurjs/core";
+import { raw } from "@elurjs/kit/content";
 import type {
   PageProps,
   PageMetadata,
   GenerateStaticParams,
-} from "@deijose/nix-js-kit";
-import { getCollection } from "@deijose/nix-js-kit/content";
+} from "@elurjs/kit";
+import { getCollection } from "@elurjs/kit/content";
 import type { DocData } from "../../lib/docs-nav";
 import type { DocsLayoutData } from "../../layout";
 import type { load } from "./page.data";
@@ -15,9 +15,9 @@ interface DocPageData extends DocsLayoutData {
   notFound: boolean;
 }
 
-const SITE_URL = "https://kit.nix-js.dev";
+const SITE_URL = "https://kit.elur.dev";
 const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
-const OG_IMAGE_ALT = "Nix.js Kit — full-stack meta-framework for Nix.js";
+const OG_IMAGE_ALT = "Elur Kit — full-stack meta-framework for Elur";
 const OG_IMAGE_WIDTH = 1731;
 const OG_IMAGE_HEIGHT = 909;
 const OG_IMAGE_TYPE = "image/jpeg";
@@ -28,17 +28,17 @@ export const generateMetadata = (ctx: {
   const d = ctx.data;
   if (!d || d.notFound) {
     return {
-      title: "Not Found — Nix.js Kit Docs",
+      title: "Not Found — Elur Kit Docs",
       canonical: `${SITE_URL}/404`,
       robots: "noindex, follow",
     };
   }
   const slug = d.currentSlug;
   const url = `${SITE_URL}/docs/${slug}`;
-  const title = `${d.currentTitle} — Nix.js Kit Docs`;
+  const title = `${d.currentTitle} — Elur Kit Docs`;
   const description = d.currentSection
-    ? `${d.currentSection} — Nix.js Kit documentation`
-    : "Nix.js Kit documentation";
+    ? `${d.currentSection} — Elur Kit documentation`
+    : "Elur Kit documentation";
   return {
     title,
     description,
@@ -48,7 +48,7 @@ export const generateMetadata = (ctx: {
       title,
       description,
       url,
-      siteName: "Nix.js Kit",
+      siteName: "Elur Kit",
       image: OG_IMAGE,
       imageAlt: OG_IMAGE_ALT,
       imageWidth: OG_IMAGE_WIDTH,

@@ -1,21 +1,21 @@
 ---
 title: Introduction
-description: What is Nix.js Kit and why use it?
+description: What is Elur Kit and why use it?
 section: Getting Started
 order: 1
 ---
 
 # Introduction
 
-**Nix.js Kit** is a full-stack meta-framework built on top of [Nix.js](https://nix-js.dev/). It brings conventions similar to Next.js App Router and Astro to Nix.js — file-based routing, SSG, SSR, ISR, islands, content collections, image optimization, middleware, and SPA-like navigation.
+**Elur Kit** is a full-stack meta-framework built on top of [Elur](https://elur.dev/). It brings conventions similar to Next.js App Router and Astro to Elur — file-based routing, SSG, SSR, ISR, islands, content collections, image optimization, middleware, and SPA-like navigation.
 
-## Why Nix.js Kit?
+## Why Elur Kit?
 
-The key difference from other meta-frameworks is the **runtime cost**. Nix.js has no virtual DOM, so islands hydrate individual signals instead of full component trees. The result is a much smaller client bundle — **~15 KB** for the entire Nix.js runtime.
+The key difference from other meta-frameworks is the **runtime cost**. Elur has no virtual DOM, so islands hydrate individual signals instead of full component trees. The result is a much smaller client bundle — **~15 KB** for the entire Elur runtime.
 
 ### Next.js conventions, Astro islands
 
-| Feature | Nix.js Kit | Next.js | Astro |
+| Feature | Elur Kit | Next.js | Astro |
 | --- | --- | --- | --- |
 | File-based routing | ✅ | ✅ | ✅ |
 | Islands | ✅ | ❌ (RSC) | ✅ |
@@ -37,7 +37,7 @@ The kit itself has **no hard runtime dependencies** on the client. Optional feat
 ## Features
 
 - **SSG** — Static site generation from `src/app/` file conventions
-- **SSR** — On-demand server-side rendering with `nix-js-kit start` (DOM-free since v2)
+- **SSR** — On-demand server-side rendering with `elur-kit start` (DOM-free since v2)
 - **ISR** — Incremental static regeneration with disk cache and TTL
 - **File-based routing** — `page.ts`, dynamic routes `[slug]`, catch-all `[...slug]`, optional catch-all `[[...slug]]`, route groups `(group)`
 - **Layouts** — Nested `layout.ts` files wrap pages automatically
@@ -52,7 +52,7 @@ The kit itself has **no hard runtime dependencies** on the client. Optional feat
 - **Middleware** — `src/middleware.ts` with path matchers
 - **Error pages** — Custom `404.page.ts` and `500.page.ts`
 - **Adapters** — Vercel, Netlify, Bun, and Node deployment targets with explicit capability contracts
-- **Vite plugin** — `nixJsKit()` for a Vite-native dev server with island HMR
+- **Vite plugin** — `elurKit()` for a Vite-native dev server with island HMR
 - **Unified Web handler** — `createWebHandler()` shared by dev, preview, start, and all adapters for identical behavior everywhere
 - **CLI tools** — `check`, `routes`, `doctor` for project diagnostics
 - **Security** — CSRF protection, production error sanitization, default security headers, body size limits, hardened static serving (Range/HEAD/ETag)

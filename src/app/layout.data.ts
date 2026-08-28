@@ -1,19 +1,19 @@
-import type { PageDataLoad } from "@deijose/nix-js-kit";
-import { jsonLd } from "@deijose/nix-js-kit/seo";
+import type { PageDataLoad } from "@elurjs/kit";
+import { jsonLd } from "@elurjs/kit/seo";
 import { getDocsNav, getPrevNext } from "./lib/docs-nav";
-import { getEntry } from "@deijose/nix-js-kit/content";
+import { getEntry } from "@elurjs/kit/content";
 import type { DocData } from "./lib/docs-nav";
 import { renderMarkdown } from "./lib/markdown";
 import { getInlineCss } from "./lib/inline-css";
 
-const SITE_URL = "https://kit.nix-js.dev";
+const SITE_URL = "https://kit.elur.dev";
 
 export const load: PageDataLoad = async ({ params }) => {
   const sections = await getDocsNav();
 
   // Anti-flash theme script — runs in <head> before body renders
   const headScripts: string[] = [
-    "(function(){try{var t=localStorage.getItem('nix-js-kit-docs-theme');if(t){document.documentElement.setAttribute('data-theme',t)}}catch(e){}})();",
+    "(function(){try{var t=localStorage.getItem('elur-kit-docs-theme');if(t){document.documentElement.setAttribute('data-theme',t)}}catch(e){}})();",
   ];
 
   // Inline CSS — all styles in a single <style> in <head>: zero render-blocking
@@ -40,10 +40,10 @@ export const load: PageDataLoad = async ({ params }) => {
       jsonLd({
         "@context": "https://schema.org",
         "@type": "WebSite",
-        name: "Nix.js Kit",
+        name: "Elur Kit",
         url: SITE_URL,
         description:
-          "Full-stack meta-framework for Nix.js — file-based routing, SSG, SSR, islands, and zero client JS by default.",
+          "Full-stack meta-framework for Elur — file-based routing, SSG, SSR, islands, and zero client JS by default.",
       }),
     );
     return {
@@ -101,7 +101,7 @@ export const load: PageDataLoad = async ({ params }) => {
       },
       publisher: {
         "@type": "Organization",
-        name: "Nix.js Kit",
+        name: "Elur Kit",
       },
     }),
   );

@@ -1,4 +1,4 @@
-import { getCollection } from "@deijose/nix-js-kit/content";
+import { getCollection } from "@elurjs/kit/content";
 import type { DocMeta } from "./docs-nav";
 
 export interface SearchEntry {

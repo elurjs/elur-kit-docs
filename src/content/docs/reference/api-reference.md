@@ -1,13 +1,13 @@
 ---
 title: API Reference
-description: Complete API reference for @deijose/nix-js-kit
+description: Complete API reference for @elurjs/kit
 section: Reference
 order: 1
 ---
 
 # API Reference
 
-Complete reference for all exports from `@deijose/nix-js-kit`.
+Complete reference for all exports from `@elurjs/kit`.
 
 ## Main package
 
@@ -26,13 +26,13 @@ import type {
   TwitterMetadata,       // { card, title, description, image }
   MetadataContext,       // LoadContext & { data? }
   GenerateMetadata,      // (ctx: MetadataContext) => Promise<PageMetadata> | PageMetadata
-} from "@deijose/nix-js-kit";
+} from "@elurjs/kit";
 ```
 
 ### Rendering
 
 ```ts
-renderToString(factory: () => NixTemplate): Promise<string>
+renderToString(factory: () => ElurTemplate): Promise<string>
 documentShell(options: ShellOptions): string
 buildHeadTags(metadata: PageMetadata): string
 ```
@@ -61,7 +61,7 @@ type IslandDirective = "load" | "idle" | "visible" | "only"
 
 interface IslandOptions {
   ssr?: boolean              // default true (false when directive is "only")
-  fallback?: NixTemplate | string  // HTML when SSR is skipped or component returns null
+  fallback?: ElurTemplate | string  // HTML when SSR is skipped or component returns null
 }
 
 island(
@@ -70,7 +70,7 @@ island(
   props?: object,
   directive?: IslandDirective,
   options?: IslandOptions,
-): NixTemplate
+): ElurTemplate
 scanIslands(islandsDir: string): Promise<IslandModule[]>
 generateClientEntry(options: GenerateEntryOptions): Promise<void>
 isSSR(): boolean  // true during renderToString, false otherwise
@@ -119,17 +119,17 @@ clearCache(cacheDir: string): Promise<void>
 
 ### Cache adapters (v2.1.0+)
 
-From `@deijose/nix-js-kit/cache`:
+From `@elurjs/kit/cache`:
 
 ```ts
 createRedisCacheAdapter(client: RedisClient, options?: {
-  keyPrefix?: string;     // default "nix-js:"
-  tagPrefix?: string;     // default "nix-js-tag:"
+  keyPrefix?: string;     // default "elur:"
+  tagPrefix?: string;     // default "elur-tag:"
 }): CacheAdapter
 
 createCloudflareKVCacheAdapter(options: {
   namespace: KVNamespace;
-  keyPrefix?: string;     // default "nix-js:"
+  keyPrefix?: string;     // default "elur:"
 }): CacheAdapter
 
 invalidateTags(tags: string[]): Promise<void>
@@ -147,7 +147,7 @@ defineConfig(options: {
 ### Images
 
 ```ts
-image(options: ImageOptions): NixTemplate
+image(options: ImageOptions): ElurTemplate
 processImages(options: PipelineOptions): Promise<ProcessedImage[]>
 consumeImageRegistry(): ImageRegistry
 isSharpAvailable(): boolean
@@ -159,7 +159,7 @@ isSharpAvailable(): boolean
 loadMiddleware(root: string): Promise<LoadedMiddleware | null>
 matchesMiddleware(path: string, config: MiddlewareConfig): boolean
 runMiddleware(middleware: Middleware, request: Request): MiddlewareResult
-streamBoundary(options: StreamBoundaryOptions): NixTemplate
+streamBoundary(options: StreamBoundaryOptions): ElurTemplate
 ```
 
 ### Adapters
@@ -187,11 +187,11 @@ navigateTo(pathname: string, search?: string, push?: boolean): void
 
 ## Subpath exports
 
-### `@deijose/nix-js-kit/action`
+### `@elurjs/kit/action`
 
 ```ts
 callAction(name: string, args?: unknown | unknown[], options?: { page?: string }): Promise<unknown>
-nixJsAction(name: string, options?: { page?: string }): {
+elurJsAction(name: string, options?: { page?: string }): {
   submit(input: unknown): Promise<unknown>;
   pending: Signal<boolean>;
   error: Signal<Error | null>;
@@ -199,7 +199,7 @@ nixJsAction(name: string, options?: { page?: string }): {
 }
 ```
 
-### `@deijose/nix-js-kit/island`
+### `@elurjs/kit/island`
 
 ```ts
 hydrateIslands(registry: IslandRegistry): void
@@ -207,14 +207,14 @@ cleanupHydratedIslands(): void
 lazyIsland<TProps>(load: () => Promise<IslandComponent<TProps>>): IslandLoader<TProps>
 ```
 
-### `@deijose/nix-js-kit/router`
+### `@elurjs/kit/router`
 
 ```ts
 startClientRouter(): void
 navigateTo(pathname: string, search?: string, push?: boolean): void
 ```
 
-### `@deijose/nix-js-kit/runtime`
+### `@elurjs/kit/runtime`
 
 ```ts
 createWebHandler(routes: WebHandlerRouteTable, actions: WebHandlerActionRegistry, options: WebHandlerOptions): (request: Request) => Promise<Response>
@@ -246,7 +246,7 @@ applySecurityHeaders(response: Response, config?: SecurityHeadersConfig): Respon
 DEFAULT_SECURITY_HEADERS: Record<string, string>
 ```
 
-### `@deijose/nix-js-kit/content`
+### `@elurjs/kit/content`
 
 ```ts
 defineCollection(def: CollectionDefinition): CollectionDefinition
@@ -265,10 +265,10 @@ createValidator(schema: unknown): SchemaValidator
 getZod(): unknown
 ```
 
-### `@deijose/nix-js-kit/image`
+### `@elurjs/kit/image`
 
 ```ts
-image(options: ImageOptions): NixTemplate
+image(options: ImageOptions): ElurTemplate
 processImages(options: PipelineOptions): Promise<ProcessedImage[]>
 processImageBatch(options: ProcessOptions): Promise<ProcessResult>
 consumeImageRegistry(): ImageRegistry
@@ -283,31 +283,31 @@ buildPictureMarkup(entry: ImageEntry, options?: PictureMarkupOptions): string
 validateManifestUrls(html: string, manifest: ImageManifest): string[]
 ```
 
-### `@deijose/nix-js-kit/vite`
+### `@elurjs/kit/vite`
 
 ```ts
-nixJsKit(options?: NixJsKitViteOptions): Plugin[]
+elurJsKit(options?: ElurJsKitViteOptions): Plugin[]
 ```
 
-### `@deijose/nix-js-kit/adapters/vercel`
+### `@elurjs/kit/adapters/vercel`
 
 ```ts
 vercelAdapter: Adapter
 ```
 
-### `@deijose/nix-js-kit/adapters/netlify`
+### `@elurjs/kit/adapters/netlify`
 
 ```ts
 netlifyAdapter: Adapter
 ```
 
-### `@deijose/nix-js-kit/adapters/bun`
+### `@elurjs/kit/adapters/bun`
 
 ```ts
 bunAdapter: Adapter
 ```
 
-### `@deijose/nix-js-kit/adapters/node`
+### `@elurjs/kit/adapters/node`
 
 ```ts
 nodeAdapter: Adapter

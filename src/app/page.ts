@@ -1,22 +1,22 @@
-import { html } from "@deijose/nix-js";
-import { raw } from "@deijose/nix-js-kit/content";
-import type { PageProps, PageMetadata } from "@deijose/nix-js-kit";
+import { html } from "@elurjs/core";
+import { raw } from "@elurjs/kit/content";
+import type { PageProps, PageMetadata } from "@elurjs/kit";
 import { getDocsNav, type NavSection } from "./lib/docs-nav";
 
 export const generateMetadata = (): PageMetadata => ({
-    title: "Nix.js Kit — Full-stack meta-framework for Nix.js",
+    title: "Elur Kit — Full-stack meta-framework for Elur",
     description:
         "File-based routing, SSG, SSR, ISR, islands, content collections, image optimization, middleware, and SPA-like navigation. Zero extra client runtime dependencies.",
-    canonical: "https://kit.nix-js.dev/",
+    canonical: "https://kit.elur.dev/",
     openGraph: {
         type: "website",
-        title: "Nix.js Kit — Full-stack meta-framework for Nix.js",
+        title: "Elur Kit — Full-stack meta-framework for Elur",
         description:
             "Next.js conventions with Astro-style islands. Zero client JS by default.",
-        siteName: "Nix.js Kit",
-        url: "https://kit.nix-js.dev/",
-        image: "https://kit.nix-js.dev/og-image.jpg",
-        imageAlt: "Nix.js Kit — full-stack meta-framework for Nix.js",
+        siteName: "Elur Kit",
+        url: "https://kit.elur.dev/",
+        image: "https://kit.elur.dev/og-image.jpg",
+        imageAlt: "Elur Kit — full-stack meta-framework for Elur",
         imageWidth: 1731,
         imageHeight: 909,
         imageType: "image/jpeg",
@@ -24,11 +24,11 @@ export const generateMetadata = (): PageMetadata => ({
     },
     twitter: {
         card: "summary_large_image",
-        title: "Nix.js Kit — Full-stack meta-framework for Nix.js",
+        title: "Elur Kit — Full-stack meta-framework for Elur",
         description:
             "Next.js conventions with Astro-style islands. Zero client JS by default.",
-        image: "https://kit.nix-js.dev/og-image.jpg",
-        imageAlt: "Nix.js Kit — full-stack meta-framework for Nix.js",
+        image: "https://kit.elur.dev/og-image.jpg",
+        imageAlt: "Elur Kit — full-stack meta-framework for Elur",
     },
 });
 
@@ -49,10 +49,10 @@ export default function HomePage({ data }: PageProps<unknown>) {
                 Documentation · v2.1.1
             </div>
             <h1>
-                Nix<em>.</em>js Kit
+                Elur<em>.</em>js Kit
             </h1>
             <p class="hero-desc">
-                A full-stack meta-framework with Next.js conventions and Astro-style islands. Zero client JS by default — Nix.js stays at ~15 KB.
+                A full-stack meta-framework with Next.js conventions and Astro-style islands. Zero client JS by default — Elur stays at ~15 KB.
             </p>
 
             <div class="hero-badges">
@@ -63,7 +63,7 @@ export default function HomePage({ data }: PageProps<unknown>) {
                 <a class="btn btn-primary" href="/docs/getting-started/introduction"> Get started → </a>
                 <a
                     class="btn btn-outline"
-                    href="https://www.npmjs.com/package/@deijose/nix-js-kit"
+                    href="https://www.npmjs.com/package/@elurjs/kit"
                     target="_blank"
                 >
                     npm package
@@ -178,16 +178,16 @@ export default function HomePage({ data }: PageProps<unknown>) {
         <!-- Footer -->
         <footer style="border-top:1px solid var(--border);padding:var(--sp-8) var(--sp-6);text-align:center;color:var(--text-3);font-size:var(--fs-sm)">
             <p>
-                Nix.js Kit is open source —
+                Elur Kit is open source —
                 <a
-                    href="https://github.com/DeijoseDevelop/nix-js-kit"
+                    href="https://github.com/elurjs/elur-kit"
                     target="_blank"
                     rel="noopener"
                 >
                     GitHub
                 </a
         >
-                · <a href="https://www.npmjs.com/package/@deijose/nix-js-kit" target="_blank">npm</a
+                · <a href="https://www.npmjs.com/package/@elurjs/kit" target="_blank">npm</a
         > · MIT License
             </p>
         </footer>
@@ -195,7 +195,7 @@ export default function HomePage({ data }: PageProps<unknown>) {
         <!-- Theme init -->
         <script>
             (function () {
-        const stored = localStorage.getItem("nix-js-kit-docs-theme");
+        const stored = localStorage.getItem("elur-kit-docs-theme");
         if (stored) {
           document.documentElement.setAttribute("data-theme", stored);
         }

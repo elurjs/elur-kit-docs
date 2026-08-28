@@ -14,7 +14,7 @@ Middleware lets you run logic **before** every request is routed. Use cases incl
 Create a `src/middleware.ts` file (or `middleware.ts` at the project root):
 
 ```ts
-import type { Middleware } from "@deijose/nix-js-kit";
+import type { Middleware } from "@elurjs/kit";
 
 const middleware: Middleware = (request) => {
   const url = new URL(request.url);
@@ -59,7 +59,7 @@ Catch-all matchers (`:path*`) also match the base path. For example, `/dashboard
 ### Authentication
 
 ```ts
-import type { Middleware } from "@deijose/nix-js-kit";
+import type { Middleware } from "@elurjs/kit";
 
 const middleware: Middleware = (request) => {
   const session = request.headers.get("Cookie")?.match(/session=([^;]+)/);
@@ -81,7 +81,7 @@ export const config = {
 ### Locale detection
 
 ```ts
-import type { Middleware } from "@deijose/nix-js-kit";
+import type { Middleware } from "@elurjs/kit";
 
 const middleware: Middleware = (request) => {
   const acceptLang = request.headers.get("Accept-Language") ?? "en";
@@ -100,7 +100,7 @@ export default middleware;
 ### Custom headers
 
 ```ts
-import type { Middleware } from "@deijose/nix-js-kit";
+import type { Middleware } from "@elurjs/kit";
 
 const middleware: Middleware = () => {
   // Return a Response with custom headers, then let the request continue
@@ -125,7 +125,7 @@ Middleware runs in this order:
 5. If it returns `undefined` (or nothing), the request continues to routing
 
 :::tip
-Middleware runs in both the SSR server (`nix-js-kit start`) and the Vite dev server. It also runs in all deployment adapters (Vercel, Netlify, Bun, Node).
+Middleware runs in both the SSR server (`elur-kit start`) and the Vite dev server. It also runs in all deployment adapters (Vercel, Netlify, Bun, Node).
 :::
 
 ## API reference
@@ -164,9 +164,9 @@ Executes the middleware function and returns its result.
 
 Middleware is automatically integrated into:
 
-- `nix-js-kit dev` — Vite dev server
-- `nix-js-kit start` — SSR server
-- `nix-js-kit preview` — preview server
+- `elur-kit dev` — Vite dev server
+- `elur-kit start` — SSR server
+- `elur-kit preview` — preview server
 - All deployment adapters (Vercel, Netlify, Bun, Node)
 
 No additional configuration is needed — just create `src/middleware.ts` and it runs automatically.

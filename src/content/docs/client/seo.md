@@ -7,7 +7,7 @@ order: 4
 
 # SEO & Sitemaps
 
-Nix.js Kit ships helpers for the three pillars of on-page SEO: per-page metadata, structured data (JSON-LD), and sitemap/robots files. Metadata generation itself is covered in [Metadata API](/docs/client/metadata).
+Elur Kit ships helpers for the three pillars of on-page SEO: per-page metadata, structured data (JSON-LD), and sitemap/robots files. Metadata generation itself is covered in [Metadata API](/docs/client/metadata).
 
 ## Structured data with `jsonLd`
 
@@ -15,8 +15,8 @@ Nix.js Kit ships helpers for the three pillars of on-page SEO: per-page metadata
 
 ```ts
 // src/app/page.data.ts
-import type { PageDataLoad } from "@deijose/nix-js-kit";
-import { jsonLd } from "@deijose/nix-js-kit/seo";
+import type { PageDataLoad } from "@elurjs/kit";
+import { jsonLd } from "@elurjs/kit/seo";
 
 export const load: PageDataLoad = async () => ({
   headScripts: [
@@ -42,7 +42,7 @@ jsonLd([articleSchema, breadcrumbSchema]);
 
 ```ts
 // scripts/gen-sitemap.ts
-import { generateSitemap, generateRobots } from "@deijose/nix-js-kit/seo";
+import { generateSitemap, generateRobots } from "@elurjs/kit/seo";
 
 await generateSitemap({
   siteUrl: "https://my-app.dev",
@@ -85,12 +85,12 @@ Add a script to `package.json` and chain it into the build, right after the SSG 
 ```json
 {
   "scripts": {
-    "build": "nix-js-kit build && bun run scripts/gen-sitemap.ts"
+    "build": "elur-kit build && bun run scripts/gen-sitemap.ts"
   }
 }
 ```
 
-The script must run after `nix-js-kit build` so `dist/` exists.
+The script must run after `elur-kit build` so `dist/` exists.
 
 ## Per-page robots control
 
@@ -110,6 +110,6 @@ On Vercel static and similar hosts, `sitemap.xml` and `robots.txt` at the root o
 
 ## Availability
 
-- `jsonLd`, `generateSitemap`, `generateRobots` — `@deijose/nix-js-kit/seo`
+- `jsonLd`, `generateSitemap`, `generateRobots` — `@elurjs/kit/seo`
 - `headScripts` / `headLinks` (favicon, manifest, `theme-color`) — returned by any loader, merged into `<head>` automatically
 - The SPA router persists `link[rel=icon]`, `apple-touch-icon`, `manifest`, and `theme-color` across client-side navigations
